@@ -136,7 +136,7 @@ export function Header({ locale }: { locale: Locale }) {
                       <Link
                         href={l.href}
                         onClick={() => setOpen(false)}
-                        className="block rounded-xl px-4 py-3 text-lg font-medium text-ink hover:bg-brand-gray hover:text-brand-blue"
+                        className="block rounded-xl px-4 py-3 text-center text-lg font-medium text-ink hover:bg-brand-gray hover:text-brand-blue"
                       >
                         {l.label}
                       </Link>

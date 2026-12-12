@@ -35,7 +35,7 @@ function useAlternateHref() {
   return (target: Locale) => localePath(target, rest);
 }
 
-/** Sélecteur compact (drapeau + code de langue) avec menu déroulant. */
+/** Sélecteur compact (drapeau seul ; le nom de la langue est dans l'aria-label) avec menu déroulant. */
 export function LanguageSwitcher({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -65,10 +65,9 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={`${t.language}: ${localeNames[locale].label}`}
-        className="inline-flex h-11 items-center gap-1.5 rounded-full border border-gray-200 px-3 text-sm font-bold text-brand-deep transition-colors hover:border-brand-blue hover:text-brand-blue"
+        className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full border border-gray-200 px-2 text-brand-deep transition-colors hover:border-brand-blue hover:text-brand-blue sm:px-2.5"
       >
-        <Flag locale={locale} />
-        <span>{localeNames[locale].short}</span>
+        <Flag locale={locale} size={26} />
         <ChevronDown
           className={`hidden size-4 transition-transform sm:block ${open ? "rotate-180" : ""}`}
           aria-hidden="true"
