@@ -9,6 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { buttonStyles } from "@/components/ui/button-styles";
 import { asset, brand as company, SITE_URL, telHref, whatsappHref } from "@/lib/site-config";
 import { getDictionary, getService, localePath, type Locale } from "@/lib/i18n";
+import { sectorIcons, sectorKeys } from "@/lib/icons";
 
 export function ServicePage({ locale, slug }: { locale: Locale; slug: string }) {
   const service = getService(locale, slug);
@@ -87,6 +88,27 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: string }) 
               </a>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      <section aria-labelledby="sectors-title" className="bg-brand-gray py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="sectors-title" className="text-3xl font-bold text-brand-deep">
+            {ui.sectorsTitle}
+          </h2>
+          <ul className="mt-6 grid gap-4 md:grid-cols-3">
+            {sectorKeys.map((k, i) => (
+              <Reveal as="li" key={k} delay={i * 0.06} className="h-full">
+                <div className="flex h-full flex-col gap-3 rounded-2xl bg-white p-6 shadow-sm">
+                  <span className="grid size-12 place-items-center rounded-full bg-brand-blue/10 text-brand-blue">
+                    <Icon name={sectorIcons[k]} className="size-6" />
+                  </span>
+                  <h3 className="text-lg font-semibold text-brand-deep">{ui.sectors[k]}</h3>
+                  <p className="leading-relaxed text-muted">{service.sectors[k]}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 

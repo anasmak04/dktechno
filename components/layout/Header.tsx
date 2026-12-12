@@ -158,15 +158,18 @@ export function Header({ locale }: { locale: Locale }) {
                     <span dir="ltr">{p.display}</span>
                   </a>
                 ))}
-                <a
-                  href={whatsappHref(whatsapp.default)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-full bg-whatsapp px-5 py-3 font-semibold text-white hover:brightness-95"
-                >
-                  <WhatsAppIcon className="size-5" />
-                  {ui.whatsapp}
-                </a>
+                {company.whatsapps.map((w) => (
+                  <a
+                    key={w.number}
+                    href={whatsappHref(whatsapp.default, w.number)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 rounded-full bg-whatsapp px-5 py-3 font-semibold text-white hover:brightness-95"
+                  >
+                    <WhatsAppIcon className="size-5" />
+                    {ui.whatsapp} · <span dir="ltr">{w.display}</span>
+                  </a>
+                ))}
                 <a
                   href={mailHref}
                   className="flex items-center justify-center gap-2 rounded-full border-2 border-brand-blue px-5 py-2.5 font-semibold text-brand-blue hover:bg-brand-gray"

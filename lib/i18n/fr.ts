@@ -80,6 +80,8 @@ export const fr: Dictionary = {
     rating: (n) => `Note : ${n} sur 5`,
     notFoundTitle: "Page introuvable",
     notFoundText: "La page que vous recherchez n'existe pas ou a été déplacée.",
+    sectorsTitle: "Où nous intervenons",
+    sectors: { home: "Maisons", smart: "Maisons intelligentes", industrial: "Industrie" },
   },
 
   hero: {
@@ -121,6 +123,11 @@ export const fr: Dictionary = {
         "Installation de groupes électrogènes et onduleurs",
       ],
       image: "/images/services/electricite.jpg",
+      sectors: {
+        home: "Installation complète, mise aux normes, éclairage et dépannage pour maisons, appartements et villas.",
+        smart: "Câblage prévu pour la domotique : éclairage intelligent, prises et tableaux connectés.",
+        industrial: "Armoires et tableaux de puissance, alimentation des machines et moteurs, éclairage d'ateliers et d'usines.",
+      },
     },
     {
       slug: "plomberie",
@@ -140,6 +147,11 @@ export const fr: Dictionary = {
         "Pose de surpresseurs et pompes",
       ],
       image: "/images/services/plomberie.jpg",
+      sectors: {
+        home: "Réseaux d'eau, sanitaires, chauffe-eau et réparation de fuites pour votre logement.",
+        smart: "Détecteurs de fuite, vannes motorisées et chauffe-eau pilotés depuis votre smartphone.",
+        industrial: "Réseaux d'eau pour usines et ateliers, surpresseurs, pompes et tuyauteries techniques.",
+      },
     },
     {
       slug: "cameras-surveillance",
@@ -158,6 +170,11 @@ export const fr: Dictionary = {
         "Maintenance et extension de systèmes existants",
       ],
       image: "/images/services/cameras-surveillance.jpg",
+      sectors: {
+        home: "Caméras HD, vision nocturne et visiophones pour protéger votre maison et votre famille.",
+        smart: "Caméras connectées intégrées à votre maison intelligente, alertes et vidéo en direct sur smartphone.",
+        industrial: "Vidéosurveillance de sites industriels, entrepôts et parkings, avec enregistrement continu.",
+      },
     },
     {
       slug: "climatisation",
@@ -177,6 +194,11 @@ export const fr: Dictionary = {
         "Contrats de maintenance pour professionnels",
       ],
       image: "/images/services/climatisation.jpg",
+      sectors: {
+        home: "Climatiseurs split et multi-split pour chambres, salons et appartements.",
+        smart: "Climatisation pilotée à distance et programmée selon vos horaires, via la domotique.",
+        industrial: "Climatisation centralisée VRV / DRV, rooftops et refroidissement de locaux techniques et ateliers.",
+      },
     },
     {
       slug: "piscine",
@@ -195,6 +217,11 @@ export const fr: Dictionary = {
         "Dépannage des équipements",
       ],
       image: "/images/services/piscine.jpg",
+      sectors: {
+        home: "Pompes, filtration, éclairage LED et entretien pour les piscines de maisons et villas.",
+        smart: "Piscine connectée : filtration, éclairage et traitement de l'eau commandés depuis votre smartphone.",
+        industrial: "Locaux techniques, pompes et traitement de l'eau pour bassins d'hôtels, résidences et complexes.",
+      },
     },
     {
       slug: "reseau-informatique",
@@ -212,6 +239,11 @@ export const fr: Dictionary = {
         "Tests, certification et étiquetage",
       ],
       image: "/images/services/reseau-informatique.jpg",
+      sectors: {
+        home: "Wi-Fi dans toutes les pièces et câblage RJ45 pour une connexion fiable à la maison.",
+        smart: "Réseau solide pour tous vos objets connectés : caméras, domotique, TV et assistants vocaux.",
+        industrial: "Câblage structuré et fibre pour usines et entrepôts, baies de brassage et Wi-Fi industriel.",
+      },
     },
     {
       slug: "energie-solaire",
@@ -230,6 +262,11 @@ export const fr: Dictionary = {
         "Maintenance et nettoyage des panneaux",
       ],
       image: "/images/services/energie-solaire.jpg",
+      sectors: {
+        home: "Panneaux solaires et chauffe-eau solaires pour réduire la facture d'électricité de votre maison.",
+        smart: "Production solaire, batteries et consommation suivies en temps réel sur votre smartphone.",
+        industrial: "Centrales solaires pour usines et exploitations agricoles, pompage solaire et autoconsommation.",
+      },
     },
     {
       slug: "domotique",
@@ -248,6 +285,11 @@ export const fr: Dictionary = {
         "Programmation et suivi de la consommation d'énergie",
       ],
       image: "/images/services/domotique.jpg",
+      sectors: {
+        home: "Volets, portails, éclairage et alarme automatisés pour plus de confort au quotidien.",
+        smart: "Maison intelligente complète : scénarios, commande vocale et contrôle à distance de tous vos équipements.",
+        industrial: "Automatisation et supervision de bâtiments industriels : éclairage, accès, énergie et alarmes.",
+      },
     },
   ],
 
@@ -400,6 +442,7 @@ export const fr: Dictionary = {
       email: "Email (Gmail)",
       whatsapp: "WhatsApp",
       whatsappText: "Écrivez-nous",
+      whatsappScan: "Scannez le QR code pour discuter directement sur WhatsApp",
       location: "Localisation",
       hours: "Horaires",
     },

@@ -80,6 +80,8 @@ export const en: Dictionary = {
     rating: (n) => `Rating: ${n} out of 5`,
     notFoundTitle: "Page not found",
     notFoundText: "The page you are looking for doesn't exist or has been moved.",
+    sectorsTitle: "Where we work",
+    sectors: { home: "Homes", smart: "Smart homes", industrial: "Industrial" },
   },
 
   hero: {
@@ -121,6 +123,11 @@ export const en: Dictionary = {
         "Generator and UPS installation",
       ],
       image: "/images/services/electricite.jpg",
+      sectors: {
+        home: "Complete wiring, safety upgrades, lighting and repairs for houses, apartments and villas.",
+        smart: "Wiring ready for home automation: smart lighting, connected sockets and panels.",
+        industrial: "Power cabinets and switchboards, machine and motor supply, lighting for workshops and factories.",
+      },
     },
     {
       slug: "plomberie",
@@ -140,6 +147,11 @@ export const en: Dictionary = {
         "Pump and booster installation",
       ],
       image: "/images/services/plomberie.jpg",
+      sectors: {
+        home: "Water networks, bathrooms, water heaters and leak repairs for your home.",
+        smart: "Leak detectors, motorised valves and water heaters controlled from your smartphone.",
+        industrial: "Water networks for factories and workshops, booster sets, pumps and technical piping.",
+      },
     },
     {
       slug: "cameras-surveillance",
@@ -158,6 +170,11 @@ export const en: Dictionary = {
         "Maintenance and expansion of existing systems",
       ],
       image: "/images/services/cameras-surveillance.jpg",
+      sectors: {
+        home: "HD cameras, night vision and video door phones to protect your home and family.",
+        smart: "Connected cameras integrated into your smart home, with alerts and live video on your phone.",
+        industrial: "CCTV for industrial sites, warehouses and car parks, with continuous recording.",
+      },
     },
     {
       slug: "climatisation",
@@ -177,6 +194,11 @@ export const en: Dictionary = {
         "Maintenance contracts for businesses",
       ],
       image: "/images/services/climatisation.jpg",
+      sectors: {
+        home: "Split and multi-split air conditioners for bedrooms, living rooms and apartments.",
+        smart: "Air conditioning controlled remotely and scheduled to your routine through home automation.",
+        industrial: "Central VRV / VRF systems, rooftop units and cooling for technical rooms and workshops.",
+      },
     },
     {
       slug: "piscine",
@@ -195,6 +217,11 @@ export const en: Dictionary = {
         "Equipment repairs",
       ],
       image: "/images/services/piscine.jpg",
+      sectors: {
+        home: "Pumps, filtration, LED lighting and maintenance for house and villa pools.",
+        smart: "Connected pool: filtration, lighting and water treatment controlled from your smartphone.",
+        industrial: "Plant rooms, pumps and water treatment for hotel, residence and complex pools.",
+      },
     },
     {
       slug: "reseau-informatique",
@@ -211,6 +238,11 @@ export const en: Dictionary = {
         "Testing, certification and labeling",
       ],
       image: "/images/services/reseau-informatique.jpg",
+      sectors: {
+        home: "Wi-Fi in every room and RJ45 cabling for a reliable connection at home.",
+        smart: "A solid network for all your connected devices: cameras, automation, TV and voice assistants.",
+        industrial: "Structured cabling and fibre for factories and warehouses, network racks and industrial Wi-Fi.",
+      },
     },
     {
       slug: "energie-solaire",
@@ -229,6 +261,11 @@ export const en: Dictionary = {
         "Panel maintenance and cleaning",
       ],
       image: "/images/services/energie-solaire.jpg",
+      sectors: {
+        home: "Solar panels and solar water heaters to cut your home's electricity bill.",
+        smart: "Solar production, batteries and consumption monitored in real time on your phone.",
+        industrial: "Solar plants for factories and farms, solar pumping and self-consumption systems.",
+      },
     },
     {
       slug: "domotique",
@@ -247,6 +284,11 @@ export const en: Dictionary = {
         "Scheduling and energy consumption monitoring",
       ],
       image: "/images/services/domotique.jpg",
+      sectors: {
+        home: "Automated shutters, gates, lighting and alarms for everyday comfort.",
+        smart: "A complete smart home: scenes, voice control and remote control of all your devices.",
+        industrial: "Automation and monitoring of industrial buildings: lighting, access, energy and alarms.",
+      },
     },
   ],
 
@@ -399,6 +441,7 @@ export const en: Dictionary = {
       email: "Email (Gmail)",
       whatsapp: "WhatsApp",
       whatsappText: "Message us",
+      whatsappScan: "Scan the QR code to chat with us directly on WhatsApp",
       location: "Location",
       hours: "Opening hours",
     },

@@ -5,8 +5,18 @@
  * Ici : uniquement ce qui ne dépend pas de la langue (numéros, email, URL…).
  */
 
-/** Numéro WhatsApp au format international, sans "+" ni espaces. */
-export const WHATSAPP_NUMBER = "212662328269";
+/**
+ * Numéros WhatsApp (format international, sans "+" ni espaces).
+ * qr : QR code qui ouvre directement la discussion (https://wa.me/<numéro>).
+ * Pour changer un numéro, régénérer aussi son QR code dans /public/images/qr/.
+ */
+export const WHATSAPP_NUMBERS = [
+  { number: "212662328269", display: "+212 6 62 32 82 69", qr: "/images/qr/whatsapp-1.svg" },
+  { number: "212623637307", display: "+212 6 23 63 73 07", qr: "/images/qr/whatsapp-2.svg" },
+] as const;
+
+/** Numéro WhatsApp principal (bouton flottant, boutons "Devis"). */
+export const WHATSAPP_NUMBER = WHATSAPP_NUMBERS[0].number;
 
 /**
  * URL publique du site (SEO, sitemap, Open Graph).
@@ -42,6 +52,7 @@ export const brand = {
     { display: "+212 6 23 63 73 07", tel: "+212623637307" },
   ],
   whatsapp: WHATSAPP_NUMBER,
+  whatsapps: WHATSAPP_NUMBERS,
   ogImage: "/images/og.jpg",
 } as const;
 
@@ -52,8 +63,8 @@ export const telHref = (tel: string) => `tel:${tel}`;
 export const mailHref = `mailto:${brand.email}`;
 
 /** Construit un lien wa.me avec un message pré-rempli. */
-export function whatsappHref(message?: string) {
-  const base = `https://wa.me/${WHATSAPP_NUMBER}`;
+export function whatsappHref(message?: string, number: string = WHATSAPP_NUMBER) {
+  const base = `https://wa.me/${number}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 

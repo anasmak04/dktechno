@@ -1,10 +1,11 @@
 import type { ComponentType } from "react";
+import Image from "next/image";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "./ContactForm";
-import { brand, mailHref, MAP_EMBED_URL, telHref, whatsappHref } from "@/lib/site-config";
+import { asset, brand, mailHref, MAP_EMBED_URL, telHref, whatsappHref } from "@/lib/site-config";
 import { getDictionary, type Locale } from "@/lib/i18n";
 
 function InfoCard({
@@ -61,16 +62,44 @@ export function Contact({ locale, defaultService }: { locale: Locale; defaultSer
                 ))}
               </ul>
             </InfoCard>
-            <InfoCard icon={WhatsAppIcon} title={c.whatsapp}>
-              <a
-                href={whatsappHref(whatsapp.default)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={link}
-              >
-                {c.whatsappText} · <span dir="ltr">{company.phones[0].display}</span>
-              </a>
-            </InfoCard>
+            <div className="rounded-2xl bg-white p-5 shadow-sm">
+              <div className="flex items-center gap-4">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-whatsapp/15 text-whatsapp">
+                  <WhatsAppIcon className="size-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-muted">{c.whatsapp}</p>
+                  <p className="mt-0.5 text-sm text-brand-deep">{c.whatsappScan}</p>
+                </div>
+              </div>
+              <ul className="mt-4 grid grid-cols-2 gap-3">
+                {company.whatsapps.map((w) => (
+                  <li key={w.number}>
+                    <a
+                      href={whatsappHref(whatsapp.default, w.number)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex flex-col items-center gap-2 rounded-xl border border-gray-100 p-3 text-center transition-colors hover:border-whatsapp"
+                    >
+                      <Image
+                        src={asset(w.qr)}
+                        alt={`QR code WhatsApp ${w.display}`}
+                        width={160}
+                        height={160}
+                        unoptimized
+                        className="size-full max-w-40"
+                      />
+                      <span className="text-xs font-semibold text-muted group-hover:text-whatsapp">
+                        {c.whatsappText}
+                      </span>
+                      <span dir="ltr" className="text-sm font-semibold text-brand-deep">
+                        {w.display}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <InfoCard icon={Mail} title={c.email}>
               <a href={mailHref} className={`${link} break-all`}>
                 <span dir="ltr">{company.email}</span>

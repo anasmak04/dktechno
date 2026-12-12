@@ -11,7 +11,12 @@ export type Service = {
   description: string;
   features: string[];
   image: string;
+  /** Une phrase par secteur : maisons, maisons intelligentes, industrie. */
+  sectors: Sectors;
 };
+
+export type SectorKey = "home" | "smart" | "industrial";
+export type Sectors = Record<SectorKey, string>;
 
 type IconText = { icon: IconName; title: string; text: string };
 
@@ -77,6 +82,8 @@ export type Dictionary = {
     rating: (n: number) => string;
     notFoundTitle: string;
     notFoundText: string;
+    sectorsTitle: string;
+    sectors: Sectors;
   };
   hero: {
     eyebrow: string;
@@ -126,6 +133,7 @@ export type Dictionary = {
       email: string;
       whatsapp: string;
       whatsappText: string;
+      whatsappScan: string;
       location: string;
       hours: string;
     };

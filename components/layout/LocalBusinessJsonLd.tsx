@@ -25,7 +25,7 @@ export function LocalBusinessJsonLd({ locale }: { locale: Locale }) {
     },
     areaServed: { "@type": "Country", name: company.country },
     priceRange: "$$",
-    sameAs: [whatsappHref()],
+    sameAs: company.whatsapps.map((w) => whatsappHref(undefined, w.number)),
     contactPoint: company.phones.map((p) => ({
       "@type": "ContactPoint",
       telephone: p.tel,

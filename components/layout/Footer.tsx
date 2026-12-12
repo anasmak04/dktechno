@@ -72,17 +72,19 @@ export function Footer({ locale }: { locale: Locale }) {
                 <span className="text-blue-200">(Gmail)</span>
               </a>
             </li>
-            <li>
-              <a
-                href={whatsappHref()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-white"
-              >
-                <WhatsAppIcon className="size-4 shrink-0 text-brand-orange" />
-                {ui.whatsapp}
-              </a>
-            </li>
+            {company.whatsapps.map((w) => (
+              <li key={w.number}>
+                <a
+                  href={whatsappHref(undefined, w.number)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-white"
+                >
+                  <WhatsAppIcon className="size-4 shrink-0 text-brand-orange" />
+                  {ui.whatsapp} · <span dir="ltr">{w.display}</span>
+                </a>
+              </li>
+            ))}
             <li className="inline-flex items-center gap-2">
               <MapPin className="size-4 shrink-0 text-brand-orange" aria-hidden="true" />
               {company.location}

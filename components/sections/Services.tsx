@@ -4,6 +4,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { sectorIcons, sectorKeys } from "@/lib/icons";
 
 export function Services({ locale }: { locale: Locale }) {
   const { services, servicesSection, ui } = getDictionary(locale);
@@ -27,6 +28,17 @@ export function Services({ locale }: { locale: Locale }) {
                 </span>
                 <h3 className="text-xl font-semibold text-brand-deep">{s.title}</h3>
                 <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{s.short}</p>
+                <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={ui.sectorsTitle}>
+                  {sectorKeys.map((k) => (
+                    <li
+                      key={k}
+                      className="inline-flex items-center gap-1 rounded-full bg-brand-blue/8 px-2.5 py-1 text-xs font-semibold text-brand-blue"
+                    >
+                      <Icon name={sectorIcons[k]} className="size-3.5" />
+                      {ui.sectors[k]}
+                    </li>
+                  ))}
+                </ul>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue group-hover:text-brand-red">
                   {ui.learnMore}
                   <ArrowRight

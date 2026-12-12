@@ -55,3 +55,12 @@ export const icons = {
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof icons;
+
+/** Icône de chaque secteur d'intervention (maisons, maisons intelligentes, industrie). */
+export const sectorIcons = {
+  home: "House",
+  smart: "HouseWifi",
+  industrial: "Factory",
+} as const satisfies Record<"home" | "smart" | "industrial", IconName>;
+
+export const sectorKeys = ["home", "smart", "industrial"] as const;
