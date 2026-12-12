@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    // 404 global : le site a un layout racine par langue (app/(ar) et app/[lang]).
+    globalNotFound: true,
   },
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,

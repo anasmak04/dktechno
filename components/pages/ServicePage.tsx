@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,65 +7,29 @@ import { Contact } from "@/components/sections/Contact";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { buttonStyles } from "@/components/ui/button-styles";
-import {
-  asset,
-  company,
-  getService,
-  seo,
-  serviceWhatsappMessage,
-  services,
-  SITE_URL,
-  telHref,
-  ui,
-  whatsappHref,
-} from "@/lib/site-config";
+import { asset, brand as company, SITE_URL, telHref, whatsappHref } from "@/lib/site-config";
+import { getDictionary, getService, localePath, type Locale } from "@/lib/i18n";
 
-// Seules les 7 pages de services existent (requis aussi pour l'export statique).
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
-}
-
-export async function generateMetadata({
-  params,
-}: PageProps<"/services/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const service = getService(slug);
-  if (!service) return {};
-  const title = `${service.title} ${seo.serviceTitleSuffix}`;
-  return {
-    title,
-    description: `${service.short} ${seo.serviceDescriptionSuffix}`,
-    alternates: { canonical: `/services/${service.slug}` },
-    openGraph: {
-      title: `${title} | ${company.name}`,
-      description: service.short,
-      url: `/services/${service.slug}`,
-      images: [{ url: service.image, width: 1200, height: 900, alt: service.title }],
-    },
-  };
-}
-
-export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
-  const { slug } = await params;
-  const service = getService(slug);
+export function ServicePage({ locale, slug }: { locale: Locale; slug: string }) {
+  const service = getService(locale, slug);
   if (!service) notFound();
+  const { services, ui, whatsapp } = getDictionary(locale);
+  const href = (path: string) => localePath(locale, path);
 
   const others = services.filter((s) => s.slug !== service.slug);
-  const waMessage = serviceWhatsappMessage(service.title);
+  const waMessage = whatsapp.service(service.title);
 
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: ui.home, item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: ui.services, item: `${SITE_URL}/#services` },
+      { "@type": "ListItem", position: 1, name: ui.home, item: `${SITE_URL}${href("/")}` },
+      { "@type": "ListItem", position: 2, name: ui.services, item: `${SITE_URL}${href("/#services")}` },
       {
         "@type": "ListItem",
         position: 3,
         name: service.title,
-        item: `${SITE_URL}/services/${service.slug}`,
+        item: `${SITE_URL}${href(`/services/${service.slug}`)}`,
       },
     ],
   };
@@ -88,7 +51,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         />
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           <Link
-            href="/#services"
+            href={href("/#services")}
             className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-blue-100 hover:text-white"
           >
             <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
@@ -172,7 +135,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             {others.map((s) => (
               <li key={s.slug}>
                 <Link
-                  href={`/services/${s.slug}`}
+                  href={href(`/services/${s.slug}`)}
                   className="group flex items-center gap-3 rounded-2xl border-2 border-gray-100 p-4 transition-all hover:-translate-y-0.5 hover:border-brand-blue"
                 >
                   <span className="grid size-11 place-items-center rounded-full bg-brand-blue/10 text-brand-blue transition-colors group-hover:bg-brand-red group-hover:text-white">
@@ -190,7 +153,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </section>
 
-      <Contact defaultService={service.slug} />
+      <Contact locale={locale} defaultService={service.slug} />
     </>
   );
 }

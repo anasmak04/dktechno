@@ -1,5 +1,11 @@
 import {
   BadgeCheck,
+  Tractor,
+  Store,
+  House,
+  Hotel,
+  Building2,
+  BedDouble,
   Cctv,
   ClipboardList,
   Clock,
@@ -21,6 +27,12 @@ import {
 /** Correspondance nom d'icône (utilisé dans site-config) → composant lucide. */
 export const icons = {
   BadgeCheck,
+  Tractor,
+  Store,
+  House,
+  Hotel,
+  Building2,
+  BedDouble,
   Cctv,
   ClipboardList,
   Clock,

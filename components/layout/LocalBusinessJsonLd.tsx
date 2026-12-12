@@ -1,6 +1,10 @@
-import { company, services, SITE_URL, whatsappHref } from "@/lib/site-config";
+import { brand, SITE_URL, whatsappHref } from "@/lib/site-config";
+import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 
-export function LocalBusinessJsonLd() {
+export function LocalBusinessJsonLd({ locale }: { locale: Locale }) {
+  const { company: info, services, meta } = getDictionary(locale);
+  const company = { ...brand, ...info };
+  const pageUrl = (path: string) => `${SITE_URL}${localePath(locale, path)}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -8,7 +12,8 @@ export function LocalBusinessJsonLd() {
     name: company.name,
     legalName: company.legalName,
     description: company.shortDescription,
-    url: SITE_URL,
+    url: pageUrl("/"),
+    inLanguage: meta.htmlLang,
     logo: `${SITE_URL}/apple-icon.png`,
     image: `${SITE_URL}/images/og.jpg`,
     email: company.email,
@@ -25,13 +30,13 @@ export function LocalBusinessJsonLd() {
       "@type": "ContactPoint",
       telephone: p.tel,
       contactType: "customer service",
-      availableLanguage: ["Arabic", "French"],
+      availableLanguage: ["Arabic", "French", "English"],
       areaServed: company.countryCode,
     })),
     employee: {
       "@type": "Person",
       name: company.manager,
-      alternateName: company.managerLatin,
+      ...(company.manager !== company.managerLatin && { alternateName: company.managerLatin }),
       jobTitle: company.managerTitle,
     },
     hasOfferCatalog: {
@@ -43,7 +48,7 @@ export function LocalBusinessJsonLd() {
           "@type": "Service",
           name: s.title,
           description: s.short,
-          url: `${SITE_URL}/services/${s.slug}`,
+          url: pageUrl(`/services/${s.slug}`),
         },
       })),
     },

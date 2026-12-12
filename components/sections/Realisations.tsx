@@ -4,11 +4,12 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { asset, projects, projectsSection, services, ui } from "@/lib/site-config";
+import { asset } from "@/lib/site-config";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
-const serviceTitle = (slug: string) => services.find((s) => s.slug === slug)?.title ?? slug;
-
-export function Realisations() {
+export function Realisations({ locale }: { locale: Locale }) {
+  const { projects, projectsSection, services, ui } = getDictionary(locale);
+  const serviceTitle = (slug: string) => services.find((s) => s.slug === slug)?.title ?? slug;
   const [filter, setFilter] = useState<string>("all");
   const usedServices = services.filter((s) => projects.some((p) => p.service === s.slug));
   const visible = filter === "all" ? projects : projects.filter((p) => p.service === filter);

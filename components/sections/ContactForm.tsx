@@ -3,9 +3,10 @@
 import { useState, type FormEvent } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
-import { contactSection, DEFAULT_DIAL_CODE, services, whatsappHref } from "@/lib/site-config";
+import { DEFAULT_DIAL_CODE, whatsappHref } from "@/lib/site-config";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
-const t = contactSection.form;
+type FormText = ReturnType<typeof getDictionary>["contactSection"]["form"];
 
 type Fields = { name: string; phone: string; email: string; service: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
@@ -22,7 +23,7 @@ function isValidPhone(raw: string) {
   return /^\+212[5-7]\d{8}$/.test(p) || /^0[5-7]\d{8}$/.test(p) || /^\+(?!212)\d{8,14}$/.test(p);
 }
 
-function validate(f: Fields): Errors {
+function validate(f: Fields, t: FormText): Errors {
   const e: Errors = {};
   if (f.name.trim().length < 2) e.name = t.errors.name;
   if (!isValidPhone(f.phone)) e.phone = t.errors.phone;
@@ -36,7 +37,15 @@ function validate(f: Fields): Errors {
 const inputBase =
   "mt-1.5 block w-full rounded-xl border bg-white px-4 py-3 text-base text-ink placeholder:text-gray-400 transition-colors focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none";
 
-export function ContactForm({ defaultService = "" }: { defaultService?: string }) {
+export function ContactForm({
+  locale,
+  defaultService = "",
+}: {
+  locale: Locale;
+  defaultService?: string;
+}) {
+  const { contactSection, services, whatsapp } = getDictionary(locale);
+  const t = contactSection.form;
   const [fields, setFields] = useState<Fields>({
     name: "",
     phone: `${DEFAULT_DIAL_CODE} `,
@@ -57,7 +66,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const errs = validate(fields);
+    const errs = validate(fields, t);
     setErrors(errs);
     const firstError = Object.keys(errs)[0];
     if (firstError) {
@@ -66,7 +75,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
     }
     const serviceTitle = services.find((s) => s.slug === fields.service)?.title ?? fields.service;
     const lines = [
-      t.whatsappIntro,
+      whatsapp.default,
       "",
       `${t.name}: ${fields.name.trim()}`,
       `${t.phone}: ${normalizePhone(fields.phone)}`,
@@ -78,7 +87,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
     const url = whatsappHref(lines.join("\n"));
     const win = window.open(url, "_blank");
     if (win) win.opener = null;
-    else window.location.href = url;
+    else window.location.assign(url);
     setSent(true);
   }
 

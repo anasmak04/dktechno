@@ -1,0 +1,387 @@
+import type { Dictionary } from "./types";
+
+/** Textes du site en FRANÇAIS (servi sous /fr). */
+export const fr: Dictionary = {
+  meta: { htmlLang: "fr", dir: "ltr", ogLocale: "fr_MA" },
+
+  company: {
+    manager: "Mohammed Doukkali",
+    managerTitle: "Gérant",
+    country: "Maroc",
+    city: "Ville", // TODO: ville réelle
+    location: "Ville, Maroc",
+    hours: "Lun – Sam : 8h30 – 19h00",
+    tagline: "Vos solutions techniques, de A à Z",
+    shortDescription:
+      "Électricité, plomberie, vidéosurveillance, climatisation, piscine, réseau et énergie solaire : une seule entreprise pour tous vos travaux techniques au Maroc.",
+  },
+
+  whatsapp: {
+    default: "Bonjour DK Technologies, je souhaite obtenir un devis.",
+    service: (t) => `Bonjour DK Technologies, je souhaite obtenir un devis pour : ${t}.`,
+  },
+
+  seo: {
+    title: "DK Technologies | Électricité, Plomberie, Climatisation, Solaire au Maroc",
+    description:
+      "DK Technologies : électricité, plomberie, installation de caméras de surveillance, climatisation, piscine, réseau informatique et énergie solaire au Maroc. Devis gratuit, intervention rapide.",
+    keywords: [
+      "électricien Maroc",
+      "plombier Maroc",
+      "installation caméras surveillance",
+      "climatisation Maroc",
+      "piscine",
+      "câblage réseau",
+      "panneaux solaires Maroc",
+      "DK Technologies",
+    ],
+    serviceTitleSuffix: "au Maroc",
+    serviceDescriptionSuffix: "Devis gratuit avec DK Technologies.",
+  },
+
+  navLinks: [
+    { label: "Accueil", hash: "#accueil" },
+    { label: "Services", hash: "#services" },
+    { label: "À propos", hash: "#a-propos" },
+    { label: "Réalisations", hash: "#realisations" },
+    { label: "Contact", hash: "#contact" },
+  ],
+
+  ui: {
+    call: "Appeler",
+    callUs: "Appelez-nous",
+    quote: "Demander un devis",
+    whatsapp: "WhatsApp",
+    gmail: "Gmail",
+    learnMore: "En savoir plus",
+    openMenu: "Ouvrir le menu",
+    closeMenu: "Fermer le menu",
+    menu: "Menu",
+    mainNav: "Navigation principale",
+    mobileNav: "Navigation mobile",
+    skipToContent: "Aller au contenu",
+    whatsappFloat: "Discuter sur WhatsApp",
+    backHome: "Retour à l'accueil",
+    allServices: "Tous nos services",
+    otherServices: "Nos autres services",
+    included: "Ce que nous proposons",
+    home: "Accueil",
+    services: "Services",
+    filterLabel: "Filtrer les réalisations par service",
+    statsLabel: "Chiffres clés",
+    language: "Langue",
+    quoteOpen: "« ",
+    quoteClose: " »",
+    rating: (n) => `Note : ${n} sur 5`,
+    notFoundTitle: "Page introuvable",
+    notFoundText: "La page que vous recherchez n'existe pas ou a été déplacée.",
+  },
+
+  hero: {
+    eyebrow: "Entreprise multi-services au Maroc",
+    title: "Vos solutions techniques, de A à Z",
+    subtitle:
+      "Électricité, plomberie, caméras de surveillance, climatisation, piscine, réseau informatique et énergie solaire : un seul interlocuteur pour entreprises, villas, appartements, appartements meublés, commerces et hôtels.",
+    badges: [
+      { icon: "Clock", label: "Intervention rapide" },
+      { icon: "BadgeCheck", label: "Devis gratuit" },
+      { icon: "ShieldCheck", label: "Travail garanti" },
+    ],
+  },
+
+  servicesSection: {
+    eyebrow: "Nos services",
+    title: "7 spécialités, une seule équipe",
+    subtitle:
+      "Des techniciens qualifiés pour l'installation, l'entretien et le dépannage de vos équipements.",
+  },
+
+  services: [
+    {
+      slug: "electricite",
+      title: "Électricité",
+      icon: "Zap",
+      short:
+        "Installation, mise aux normes et dépannage électrique pour maisons, appartements et locaux professionnels.",
+      description:
+        "Nos électriciens réalisent vos installations neuves comme vos rénovations, dans le respect des normes en vigueur. Du simple dépannage à l'équipement complet d'un bâtiment, nous assurons un travail propre, sécurisé et durable.",
+      features: [
+        "Installation électrique complète (neuf et rénovation)",
+        "Mise aux normes et remplacement de tableaux électriques",
+        "Éclairage intérieur et extérieur, LED",
+        "Prises, interrupteurs et circuits spécialisés",
+        "Recherche de pannes et dépannage rapide",
+        "Installation de groupes électrogènes et onduleurs",
+      ],
+      image: "/images/services/electricite.jpg",
+    },
+    {
+      slug: "plomberie",
+      title: "Plomberie",
+      icon: "Wrench",
+      short:
+        "Installation sanitaire, réparation de fuites et chauffe-eau, avec une intervention rapide.",
+      description:
+        "De la salle de bain à la cuisine, nous prenons en charge l'ensemble de vos travaux de plomberie : installation, remplacement et réparation, avec du matériel de qualité pour éviter les mauvaises surprises.",
+      features: [
+        "Installation et rénovation sanitaire",
+        "Détection et réparation de fuites",
+        "Installation et entretien de chauffe-eau",
+        "Débouchage de canalisations",
+        "Raccordement d'électroménager",
+        "Pose de surpresseurs et pompes",
+      ],
+      image: "/images/services/plomberie.jpg",
+    },
+    {
+      slug: "cameras-surveillance",
+      title: "Installation Caméras",
+      icon: "Cctv",
+      short:
+        "Systèmes de vidéosurveillance HD avec accès à distance sur smartphone, pour vos biens et vos locaux.",
+      description:
+        "Protégez votre maison, votre commerce ou votre entreprise avec un système de vidéosurveillance adapté. Nous étudions votre site, installons les caméras et configurons la consultation à distance sur votre téléphone.",
+      features: [
+        "Étude et conseil sur l'emplacement des caméras",
+        "Caméras IP et analogiques HD, vision nocturne",
+        "Enregistreurs NVR / DVR et stockage",
+        "Visualisation à distance sur smartphone",
+        "Interphones et visiophones",
+        "Maintenance et extension de systèmes existants",
+      ],
+      image: "/images/services/cameras-surveillance.jpg",
+    },
+    {
+      slug: "climatisation",
+      title: "Climatisation",
+      icon: "Snowflake",
+      short:
+        "Installation, entretien et réparation de climatiseurs pour un confort optimal toute l'année.",
+      description:
+        "Nous vous conseillons sur le choix de l'équipement le plus adapté à votre espace et à votre budget, puis nous assurons une installation soignée et un entretien régulier pour prolonger la durée de vie de vos appareils.",
+      features: [
+        "Installation de climatiseurs split, multi-split et gainables",
+        "Entretien et nettoyage périodique",
+        "Réparation et diagnostic de pannes",
+        "Recharge de gaz réfrigérant",
+        "Contrats de maintenance pour professionnels",
+      ],
+      image: "/images/services/climatisation.jpg",
+    },
+    {
+      slug: "piscine",
+      title: "Piscine",
+      icon: "Waves",
+      short:
+        "Équipement, filtration et entretien de piscines pour une eau saine et des installations fiables.",
+      description:
+        "Nous installons et entretenons les équipements techniques de votre piscine : pompes, filtration, éclairage et traitement de l'eau, pour profiter d'une eau claire en toute tranquillité.",
+      features: [
+        "Installation de pompes et systèmes de filtration",
+        "Éclairage subaquatique LED",
+        "Traitement de l'eau et électrolyseurs",
+        "Local technique et raccordements",
+        "Entretien régulier et remise en service",
+        "Dépannage des équipements",
+      ],
+      image: "/images/services/piscine.jpg",
+    },
+    {
+      slug: "reseau-informatique",
+      title: "Réseau",
+      icon: "Network",
+      short:
+        "Câblage informatique, Wi-Fi et baies de brassage pour des réseaux rapides et stables.",
+      description:
+        "Nous concevons et installons l'infrastructure réseau de vos bureaux, commerces et habitations : câblage structuré, Wi-Fi performant et équipements actifs, pour une connexion fiable partout.",
+      features: [
+        "Câblage structuré (RJ45, fibre optique)",
+        "Installation et organisation de baies de brassage",
+        "Wi-Fi professionnel et couverture complète",
+        "Configuration de routeurs et switchs",
+        "Tests, certification et étiquetage",
+      ],
+      image: "/images/services/reseau-informatique.jpg",
+    },
+    {
+      slug: "energie-solaire",
+      title: "Énergie Solaire",
+      icon: "SolarPanel",
+      short:
+        "Panneaux photovoltaïques, pompage et chauffe-eau solaires pour réduire durablement vos factures.",
+      description:
+        "Profitez de l'ensoleillement exceptionnel du Maroc. Nous dimensionnons et installons votre système solaire, raccordé au réseau ou autonome, pour réduire vos factures d'électricité et gagner en autonomie.",
+      features: [
+        "Étude et dimensionnement de votre installation",
+        "Panneaux photovoltaïques (réseau, hybride, autonome)",
+        "Pompage solaire pour l'agriculture",
+        "Chauffe-eau solaires",
+        "Batteries et onduleurs",
+        "Maintenance et nettoyage des panneaux",
+      ],
+      image: "/images/services/energie-solaire.jpg",
+    },
+  ],
+
+  about: {
+    eyebrow: "À propos",
+    title: "Pourquoi nous choisir ?",
+    intro:
+      "DK Technologies accompagne particuliers et professionnels dans tous leurs travaux techniques. Sous la direction de Mohammed Doukkali, notre équipe réunit plusieurs corps de métier pour vous offrir un service complet, de l'étude jusqu'au service après-vente.",
+    points: [
+      {
+        icon: "Users",
+        title: "Expertise multi-métiers",
+        text: "Un seul interlocuteur pour l'électricité, la plomberie, la climatisation, le solaire et plus encore.",
+      },
+      {
+        icon: "BadgeCheck",
+        title: "Matériel de qualité",
+        text: "Nous travaillons avec des équipements fiables et des marques reconnues, pour des installations durables.",
+      },
+      {
+        icon: "Tag",
+        title: "Prix transparents",
+        text: "Un devis clair et détaillé, gratuit et sans engagement, sans frais cachés.",
+      },
+      {
+        icon: "Headset",
+        title: "Service après-vente",
+        text: "Nous restons disponibles après l'installation pour l'entretien, les réglages et les dépannages.",
+      },
+    ],
+    clientsTitle: "Nous intervenons pour",
+    clients: [
+      { icon: "Building2", label: "Entreprises et bureaux" },
+      { icon: "House", label: "Villas" },
+      { icon: "Building2", label: "Appartements" },
+      { icon: "BedDouble", label: "Appartements meublés" },
+      { icon: "Store", label: "Commerces et restaurants" },
+      { icon: "Hotel", label: "Hôtels et riads" },
+      { icon: "Tractor", label: "Exploitations agricoles" },
+    ],
+  },
+
+  processSection: {
+    eyebrow: "Notre méthode",
+    title: "Un processus simple et clair",
+    steps: [
+      {
+        icon: "Phone",
+        title: "Contact",
+        text: "Appelez-nous ou écrivez-nous sur WhatsApp pour nous décrire votre besoin.",
+      },
+      {
+        icon: "ClipboardList",
+        title: "Diagnostic / Devis",
+        text: "Nous étudions votre projet sur place et vous remettons un devis gratuit et détaillé.",
+      },
+      {
+        icon: "HardHat",
+        title: "Installation",
+        text: "Nos techniciens réalisent les travaux dans les délais, avec soin et en toute sécurité.",
+      },
+      {
+        icon: "ShieldCheck",
+        title: "Suivi",
+        text: "Nous vérifions le bon fonctionnement et assurons l'entretien et le service après-vente.",
+      },
+    ],
+  },
+
+  projectsSection: {
+    eyebrow: "Réalisations",
+    title: "Quelques-uns de nos chantiers",
+    subtitle: "Découvrez un aperçu des installations réalisées par nos équipes.",
+    all: "Tous",
+  },
+
+  projects: [
+    { title: "Installation d'éclairage intérieur", service: "electricite", image: "/images/realisations/chantier-1.jpg" },
+    { title: "Installation de panneaux solaires", service: "energie-solaire", image: "/images/realisations/chantier-2.jpg" },
+    { title: "Vidéosurveillance d'un commerce", service: "cameras-surveillance", image: "/images/realisations/chantier-3.jpg" },
+    { title: "Climatisation de bureaux", service: "climatisation", image: "/images/realisations/chantier-4.jpg" },
+    { title: "Entretien de piscine", service: "piscine", image: "/images/realisations/chantier-5.jpg" },
+    { title: "Baie de brassage informatique", service: "reseau-informatique", image: "/images/realisations/chantier-6.jpg" },
+    { title: "Rénovation de salle de bain", service: "plomberie", image: "/images/realisations/chantier-7.jpg" },
+    { title: "Pompage solaire agricole", service: "energie-solaire", image: "/images/realisations/chantier-8.jpg" },
+    { title: "Éclairage extérieur LED", service: "electricite", image: "/images/realisations/chantier-9.jpg" },
+  ],
+
+  stats: [
+    { value: 350, suffix: "+", label: "Projets réalisés" },
+    { value: 300, suffix: "+", label: "Clients satisfaits" },
+    { value: 10, suffix: "+", label: "Années d'expérience" },
+    { value: 7, suffix: "", label: "Spécialités" },
+  ],
+
+  testimonialsSection: { eyebrow: "Témoignages", title: "Ils nous ont fait confiance" },
+
+  testimonials: [
+    {
+      name: "Client 1 (exemple)",
+      role: "Particulier",
+      text: "Installation de climatisation réalisée rapidement et proprement. Équipe ponctuelle et de bon conseil.",
+      rating: 5,
+    },
+    {
+      name: "Client 2 (exemple)",
+      role: "Gérant de commerce",
+      text: "Système de caméras installé dans mon magasin, je peux tout surveiller depuis mon téléphone. Très satisfait.",
+      rating: 5,
+    },
+    {
+      name: "Client 3 (exemple)",
+      role: "Propriétaire de villa",
+      text: "Panneaux solaires et entretien de la piscine : un seul prestataire sérieux pour tout. Je recommande.",
+      rating: 5,
+    },
+  ],
+
+  contactSection: {
+    eyebrow: "Contact",
+    title: "Demandez votre devis gratuit",
+    subtitle:
+      "Remplissez le formulaire : votre demande sera envoyée directement sur notre WhatsApp. Vous pouvez aussi nous appeler ou nous écrire sur Gmail.",
+    form: {
+      name: "Nom complet",
+      namePlaceholder: "Votre nom",
+      phone: "Téléphone",
+      phonePlaceholder: "+212 6 00 00 00 00",
+      email: "Email (facultatif)",
+      emailShort: "Email",
+      emailPlaceholder: "vous@exemple.com",
+      service: "Service souhaité",
+      servicePlaceholder: "Choisissez un service",
+      message: "Message",
+      messagePlaceholder: "Décrivez votre besoin (type de travaux, lieu, délais…)",
+      submit: "Envoyer via WhatsApp",
+      success: "WhatsApp s'est ouvert avec votre message. Il ne vous reste plus qu'à l'envoyer.",
+      errors: {
+        name: "Veuillez indiquer votre nom.",
+        phone: "Veuillez indiquer un numéro de téléphone valide (ex. +212 6 12 34 56 78).",
+        email: "Adresse email invalide.",
+        service: "Veuillez choisir un service.",
+        message: "Votre message doit contenir au moins 10 caractères.",
+      },
+    },
+    cards: {
+      phone: "Téléphone",
+      email: "Email (Gmail)",
+      whatsapp: "WhatsApp",
+      whatsappText: "Écrivez-nous",
+      location: "Localisation",
+      hours: "Horaires",
+    },
+    mapTitle: "Localisation de DK Technologies sur Google Maps",
+  },
+
+  footer: {
+    description:
+      "Entreprise marocaine de travaux techniques : électricité, plomberie, vidéosurveillance, climatisation, piscine, réseau et énergie solaire.",
+    servicesTitle: "Services",
+    contactTitle: "Contact",
+    linksTitle: "Navigation",
+    rights: "Tous droits réservés.",
+  },
+};

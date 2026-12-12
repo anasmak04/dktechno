@@ -1,16 +1,29 @@
 import type { MetadataRoute } from "next";
-import { services, SITE_URL } from "@/lib/site-config";
+import { SITE_URL, serviceSlugs } from "@/lib/site-config";
+import { getDictionary, localePath, locales } from "@/lib/i18n";
 
 // Requis pour l'export statique (output: "export").
 export const dynamic = "force-static";
 
+// Même forme d'URL que les pages (trailingSlash activé en export statique).
+const trailing = process.env.STATIC_EXPORT === "true";
+const url = (path: string) => `${SITE_URL}${path}${trailing && !path.endsWith("/") ? "/" : ""}`;
+
+function entry(path: string, priority: number): MetadataRoute.Sitemap {
+  const languages = Object.fromEntries(
+    locales.map((l) => [getDictionary(l).meta.htmlLang, url(localePath(l, path))]),
+  );
+  return locales.map((l) => ({
+    url: url(localePath(l, path)),
+    changeFrequency: "monthly" as const,
+    priority,
+    alternates: { languages },
+  }));
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
-    ...services.map((s) => ({
-      url: `${SITE_URL}/services/${s.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
+    ...entry("/", 1),
+    ...serviceSlugs.flatMap((slug) => entry(`/services/${slug}`, 0.8)),
   ];
 }

@@ -1,10 +1,11 @@
 import { Quote, Star } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { testimonials, testimonialsSection, ui } from "@/lib/site-config";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
-// TODO: les témoignages affichés ici sont des exemples (voir lib/site-config.ts) — à remplacer par de vrais avis clients.
-export function Testimonials() {
+// TODO: les témoignages affichés ici sont des exemples (voir lib/i18n/*.ts) — à remplacer par de vrais avis clients.
+export function Testimonials({ locale }: { locale: Locale }) {
+  const { testimonials, testimonialsSection, ui } = getDictionary(locale);
   return (
     <section aria-labelledby="testimonials-title" className="bg-brand-gray py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -24,7 +25,9 @@ export function Testimonials() {
                   ))}
                 </div>
                 <blockquote className="mt-4 flex-1 leading-relaxed text-ink">
-                  « {t.text} »
+                  {ui.quoteOpen}
+                  {t.text}
+                  {ui.quoteClose}
                 </blockquote>
                 <figcaption className="mt-6 flex items-center gap-3 border-t border-gray-100 pt-5">
                   <span

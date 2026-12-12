@@ -6,20 +6,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Mail, Menu, Phone, X } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Logo } from "@/components/ui/Logo";
-import {
-  mailHref,
-  company,
-  defaultWhatsappMessage,
-  navLinks,
-  telHref,
-  ui,
-  whatsappHref,
-} from "@/lib/site-config";
+import { LanguageList, LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { brand as company, mailHref, telHref, whatsappHref } from "@/lib/site-config";
+import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 
-export function Header() {
+export function Header({ locale }: { locale: Locale }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const mainPhone = company.phones[0];
+  const { ui, navLinks: links, whatsapp } = getDictionary(locale);
+  const navLinks = links.map((l) => ({ label: l.label, href: localePath(locale, `/${l.hash}`) }));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -45,9 +41,13 @@ export function Header() {
         scrolled ? "shadow-md shadow-brand-deep/10" : ""
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
-        <Link href="/" aria-label={`${company.name} — ${ui.backHome}`} className="rounded-lg">
-          <Logo />
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-2 px-3 min-[360px]:px-4 sm:h-24 sm:px-6 lg:px-8 xl:h-28">
+        <Link
+          href={localePath(locale, "/")}
+          aria-label={`${company.name} — ${ui.backHome}`}
+          className="min-w-0 shrink rounded-lg"
+        >
+          <Logo size="lg" />
         </Link>
 
         <nav aria-label={ui.mainNav} className="hidden lg:block">
@@ -65,16 +65,15 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <LanguageSwitcher locale={locale} />
           <a
             href={telHref(mainPhone.tel)}
-            className="inline-flex items-center gap-2 rounded-full bg-brand-blue px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-red sm:px-5"
+            aria-label={`${ui.call} ${mainPhone.display}`}
+            className="hidden h-11 items-center gap-2 rounded-full min-[440px]:inline-flex bg-brand-blue px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-red sm:px-5"
           >
             <Phone className="size-4" aria-hidden="true" />
-            <span className="hidden sm:inline">{ui.call}</span>
-            <span className="sr-only sm:hidden">
-              {ui.call} <span dir="ltr">{mainPhone.display}</span>
-            </span>
+            <span className="hidden sm:inline lg:hidden xl:inline">{ui.call}</span>
           </a>
           <button
             type="button"
@@ -113,7 +112,7 @@ export function Header() {
               exit={{ x: "100%" }}
               transition={{ type: "tween", duration: 0.3, ease: "easeOut" }}
             >
-              <div className="flex h-16 items-center justify-between border-b border-gray-100 px-4">
+              <div className="flex h-20 items-center justify-between border-b border-gray-100 px-4">
                 <Logo />
                 <button
                   type="button"
@@ -144,6 +143,9 @@ export function Header() {
                     </motion.li>
                   ))}
                 </ul>
+                <div className="mt-6 border-t border-gray-100 pt-6">
+                  <LanguageList locale={locale} />
+                </div>
               </nav>
               <div className="space-y-3 border-t border-gray-100 p-4">
                 {company.phones.map((p) => (
@@ -157,7 +159,7 @@ export function Header() {
                   </a>
                 ))}
                 <a
-                  href={whatsappHref(defaultWhatsappMessage)}
+                  href={whatsappHref(whatsapp.default)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 rounded-full bg-whatsapp px-5 py-3 font-semibold text-white hover:brightness-95"

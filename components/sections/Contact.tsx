@@ -4,15 +4,8 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "./ContactForm";
-import {
-  company,
-  contactSection,
-  defaultWhatsappMessage,
-  mailHref,
-  MAP_EMBED_URL,
-  telHref,
-  whatsappHref,
-} from "@/lib/site-config";
+import { brand, mailHref, MAP_EMBED_URL, telHref, whatsappHref } from "@/lib/site-config";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 function InfoCard({
   icon: IconCmp,
@@ -36,7 +29,9 @@ function InfoCard({
   );
 }
 
-export function Contact({ defaultService }: { defaultService?: string }) {
+export function Contact({ locale, defaultService }: { locale: Locale; defaultService?: string }) {
+  const { company: info, contactSection, whatsapp } = getDictionary(locale);
+  const company = { ...brand, ...info };
   const c = contactSection.cards;
   const link = "hover:text-brand-red transition-colors";
 
@@ -51,7 +46,7 @@ export function Contact({ defaultService }: { defaultService?: string }) {
         />
         <div className="grid gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <ContactForm defaultService={defaultService} />
+            <ContactForm locale={locale} defaultService={defaultService} />
           </Reveal>
 
           <Reveal delay={0.1} className="space-y-4 lg:col-span-5">
@@ -68,7 +63,7 @@ export function Contact({ defaultService }: { defaultService?: string }) {
             </InfoCard>
             <InfoCard icon={WhatsAppIcon} title={c.whatsapp}>
               <a
-                href={whatsappHref(defaultWhatsappMessage)}
+                href={whatsappHref(whatsapp.default)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={link}
@@ -83,7 +78,7 @@ export function Contact({ defaultService }: { defaultService?: string }) {
             </InfoCard>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <InfoCard icon={MapPin} title={c.location}>
-                {company.city}، {company.country}
+                {company.location}
               </InfoCard>
               <InfoCard icon={Clock} title={c.hours}>
                 {company.hours}

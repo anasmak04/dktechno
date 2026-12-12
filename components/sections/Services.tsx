@@ -3,9 +3,10 @@ import { ArrowRight } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { services, servicesSection, ui } from "@/lib/site-config";
+import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 
-export function Services() {
+export function Services({ locale }: { locale: Locale }) {
+  const { services, servicesSection, ui } = getDictionary(locale);
   return (
     <section
       id="services"
@@ -18,7 +19,7 @@ export function Services() {
           {services.map((s, i) => (
             <Reveal as="li" key={s.slug} delay={(i % 4) * 0.06} className="h-full">
               <Link
-                href={`/services/${s.slug}`}
+                href={localePath(locale, `/services/${s.slug}`)}
                 className="group flex h-full flex-col rounded-2xl border-2 border-transparent bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-blue hover:shadow-xl hover:shadow-brand-blue/10"
               >
                 <span className="mb-5 grid size-14 place-items-center rounded-full bg-brand-blue/10 text-brand-blue transition-colors duration-300 group-hover:bg-linear-to-br group-hover:from-brand-red group-hover:to-brand-orange group-hover:text-white">

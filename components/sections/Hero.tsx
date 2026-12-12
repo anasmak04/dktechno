@@ -5,18 +5,11 @@ import { LogoMark } from "@/components/ui/Logo";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { buttonStyles } from "@/components/ui/button-styles";
-import {
-  company,
-  defaultWhatsappMessage,
-  hero,
-  mailHref,
-  services,
-  telHref,
-  ui,
-  whatsappHref,
-} from "@/lib/site-config";
+import { brand as company, mailHref, telHref, whatsappHref } from "@/lib/site-config";
+import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 
-export function Hero() {
+export function Hero({ locale }: { locale: Locale }) {
+  const { hero, services, ui, whatsapp } = getDictionary(locale);
   return (
     <section
       id="accueil"
@@ -48,12 +41,12 @@ export function Hero() {
           </Reveal>
           <Reveal delay={0.15}>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <Link href="/#contact" className={buttonStyles.red}>
+              <Link href={localePath(locale, "/#contact")} className={buttonStyles.red}>
                 {ui.quote}
                 <ArrowRight className="size-5 rtl:rotate-180" aria-hidden="true" />
               </Link>
               <a
-                href={whatsappHref(defaultWhatsappMessage)}
+                href={whatsappHref(whatsapp.default)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={buttonStyles.whatsapp}
@@ -120,7 +113,7 @@ export function Hero() {
               {services.map((s) => (
                 <li key={s.slug}>
                   <Link
-                    href={`/services/${s.slug}`}
+                    href={localePath(locale, `/services/${s.slug}`)}
                     className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-muted transition-colors hover:bg-brand-gray hover:text-brand-blue"
                   >
                     <Icon name={s.icon} className="size-4 shrink-0 text-brand-blue" />

@@ -75,27 +75,43 @@ export function LogoMark({ className, title }: { className?: string; title?: str
   );
 }
 
+const SIZES = {
+  /** Footer, menu mobile. */
+  md: {
+    mark: "size-12 sm:size-14",
+    text: "text-lg sm:text-xl",
+    gap: "gap-2.5",
+  },
+  /** En-tête : nettement plus grand, sur mobile comme sur grand écran. */
+  lg: {
+    mark: "size-12 min-[400px]:size-14 sm:size-16 xl:size-[4.5rem]",
+    text: "text-[1.05rem] min-[400px]:text-xl sm:text-2xl xl:text-[1.75rem]",
+    gap: "gap-2 sm:gap-3",
+  },
+} as const;
+
 export function Logo({
   variant = "color",
+  size = "md",
   className = "",
 }: {
   variant?: "color" | "white";
+  size?: keyof typeof SIZES;
   className?: string;
 }) {
   const white = variant === "white";
+  const s = SIZES[size];
   return (
-    <span dir="ltr" className={`inline-flex items-center gap-2.5 ${className}`}>
+    <span dir="ltr" className={`inline-flex items-center ${s.gap} ${className}`}>
       <span
-        className={
-          white
-            ? "grid size-11 place-items-center rounded-full bg-white p-1.5 shadow-sm"
-            : "grid size-11 place-items-center"
-        }
+        className={`grid shrink-0 place-items-center ${s.mark} ${
+          white ? "rounded-full bg-white p-1.5 shadow-sm" : ""
+        }`}
       >
         <LogoMark className="size-full" />
       </span>
       <span
-        className={`font-heading text-lg leading-none font-bold tracking-wide sm:text-xl ${
+        className={`font-heading leading-none font-bold tracking-wide whitespace-nowrap ${s.text} ${
           white ? "text-white" : "text-brand-blue"
         }`}
       >

@@ -1,9 +1,10 @@
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { processSection } from "@/lib/site-config";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
-export function Process() {
+export function Process({ locale }: { locale: Locale }) {
+  const { processSection } = getDictionary(locale);
   return (
     <section aria-labelledby="process-title" className="bg-brand-gray py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

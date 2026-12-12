@@ -1,9 +1,10 @@
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { about, company } from "@/lib/site-config";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
-export function About() {
+export function About({ locale }: { locale: Locale }) {
+  const { about, company } = getDictionary(locale);
   return (
     <section id="a-propos" aria-labelledby="about-title" className="bg-white py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -26,6 +27,20 @@ export function About() {
             </Reveal>
           ))}
         </div>
+        <Reveal className="mt-10 text-center">
+          <h3 className="text-lg font-semibold text-brand-deep">{about.clientsTitle}</h3>
+          <ul className="mt-4 flex flex-wrap justify-center gap-3">
+            {about.clients.map((c) => (
+              <li
+                key={c.label}
+                className="flex items-center gap-2 rounded-full bg-brand-gray px-4 py-2 text-sm font-semibold text-ink"
+              >
+                <Icon name={c.icon} className="size-5 text-brand-blue" />
+                {c.label}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
         <Reveal className="mt-6 text-center text-muted">
           <p>
             <span className="font-semibold text-brand-deep">{company.manager}</span> —{" "}

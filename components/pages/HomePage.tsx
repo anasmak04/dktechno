@@ -6,18 +6,19 @@ import { Realisations } from "@/components/sections/Realisations";
 import { Stats } from "@/components/sections/Stats";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Contact } from "@/components/sections/Contact";
+import type { Locale } from "@/lib/i18n";
 
-export default function Home() {
+export function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
-      <Hero />
-      <Services />
-      <About />
-      <Process />
-      <Realisations />
-      <Stats />
-      <Testimonials />
-      <Contact />
+      <Hero locale={locale} />
+      <Services locale={locale} />
+      <About locale={locale} />
+      <Process locale={locale} />
+      <Realisations locale={locale} />
+      <Stats locale={locale} />
+      <Testimonials locale={locale} />
+      <Contact locale={locale} />
     </>
   );
 }

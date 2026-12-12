@@ -2,27 +2,21 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Logo } from "@/components/ui/Logo";
-import {
-  company,
-  footer,
-  mailHref,
-  navLinks,
-  services,
-  telHref,
-  ui,
-  whatsappHref,
-} from "@/lib/site-config";
+import { brand, mailHref, telHref, whatsappHref } from "@/lib/site-config";
+import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 
 /** Année de build (définie dans next.config.ts) : compatible avec l'export statique. */
 const year = process.env.NEXT_PUBLIC_BUILD_YEAR;
 
-export function Footer() {
+export function Footer({ locale }: { locale: Locale }) {
+  const { company: info, footer, navLinks, services, ui } = getDictionary(locale);
+  const company = { ...brand, ...info };
   return (
     <footer className="bg-brand-deep text-white">
       <div className="h-1.5 bg-linear-to-r from-brand-blue via-brand-light to-brand-orange" />
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="space-y-4">
-          <Link href="/" aria-label={company.name} className="inline-block rounded-lg">
+          <Link href={localePath(locale, "/")} aria-label={company.name} className="inline-block rounded-lg">
             <Logo variant="white" />
           </Link>
           <p className="text-sm leading-relaxed text-blue-100">{footer.description}</p>
@@ -32,8 +26,8 @@ export function Footer() {
           <h2 className="mb-4 text-base font-semibold">{footer.linksTitle}</h2>
           <ul className="space-y-2 text-sm text-blue-100">
             {navLinks.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="hover:text-white hover:underline">
+              <li key={l.hash}>
+                <Link href={localePath(locale, `/${l.hash}`)} className="hover:text-white hover:underline">
                   {l.label}
                 </Link>
               </li>
@@ -46,7 +40,7 @@ export function Footer() {
           <ul className="space-y-2 text-sm text-blue-100">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="hover:text-white hover:underline">
+                <Link href={localePath(locale, `/services/${s.slug}`)} className="hover:text-white hover:underline">
                   {s.title}
                 </Link>
               </li>
@@ -91,7 +85,7 @@ export function Footer() {
             </li>
             <li className="inline-flex items-center gap-2">
               <MapPin className="size-4 shrink-0 text-brand-orange" aria-hidden="true" />
-              {company.city}، {company.country}
+              {company.location}
             </li>
           </ul>
         </div>

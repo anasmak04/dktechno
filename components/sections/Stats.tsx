@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
-import { stats, ui } from "@/lib/site-config";
+import { getDictionary, type Locale } from "@/lib/i18n";
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -34,7 +34,8 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   );
 }
 
-export function Stats() {
+export function Stats({ locale }: { locale: Locale }) {
+  const { stats, ui } = getDictionary(locale);
   return (
     <section
       aria-label={ui.statsLabel}
