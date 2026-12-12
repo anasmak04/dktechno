@@ -81,14 +81,14 @@ export const fr: Dictionary = {
     notFoundTitle: "Page introuvable",
     notFoundText: "La page que vous recherchez n'existe pas ou a été déplacée.",
     sectorsTitle: "Où nous intervenons",
-    sectors: { home: "Maisons", smart: "Maisons intelligentes", industrial: "Industrie" },
+    sectors: { home: "Maisons", smart: "Maisons intelligentes", industrial: "Ateliers industriels" },
   },
 
   hero: {
     eyebrow: "Entreprise multiservices au Maroc pour maisons, maisons intelligentes et ateliers industriels",
     title: "Vos solutions techniques, de A à Z",
     subtitle:
-      "Électricité, plomberie et climatisation résidentielles et industrielles, domotique, caméras de surveillance, piscine, réseau informatique et énergie solaire : un seul interlocuteur pour les maisons, les maisons intelligentes, les entreprises et les sites industriels.",
+      "Électricité, plomberie et climatisation résidentielles et industrielles, domotique, caméras de surveillance, piscine, réseau informatique et énergie solaire : un seul interlocuteur pour les maisons, les maisons intelligentes, les entreprises et les ateliers industriels.",
     badges: [
       { icon: "Clock", label: "Intervention rapide" },
       { icon: "BadgeCheck", label: "Devis gratuit" },
@@ -101,7 +101,7 @@ export const fr: Dictionary = {
     eyebrow: "Nos services",
     title: "8 spécialités, une seule équipe",
     subtitle:
-      "Des techniciens qualifiés pour l'installation, l'entretien et le dépannage de vos équipements, dans les maisons, les maisons intelligentes et les entreprises.",
+      "Des techniciens qualifiés pour l'installation, l'entretien et le dépannage de vos équipements, dans les maisons, les maisons intelligentes, les entreprises et les ateliers industriels.",
   },
 
   services: [
@@ -302,7 +302,7 @@ export const fr: Dictionary = {
       {
         icon: "Users",
         title: "Expertise multi-métiers",
-        text: "Un seul interlocuteur pour l'électricité, la plomberie, la domotique, la climatisation, le solaire et plus encore.",
+        text: "Un seul interlocuteur pour l'électricité, la plomberie, les caméras de surveillance, la domotique, la climatisation, la piscine, le réseau informatique et le solaire.",
       },
       {
         icon: "BadgeCheck",

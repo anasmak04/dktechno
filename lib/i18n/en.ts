@@ -81,14 +81,14 @@ export const en: Dictionary = {
     notFoundTitle: "Page not found",
     notFoundText: "The page you are looking for doesn't exist or has been moved.",
     sectorsTitle: "Where we work",
-    sectors: { home: "Homes", smart: "Smart homes", industrial: "Industrial" },
+    sectors: { home: "Homes", smart: "Smart homes", industrial: "Industrial workshops" },
   },
 
   hero: {
     eyebrow: "Multi-service company in Morocco for homes, smart homes and industrial workshops",
     title: "Your technical solutions, from A to Z",
     subtitle:
-      "Residential and industrial electrical, plumbing and air conditioning, home automation, security cameras, swimming pools, IT networking and solar energy: a single point of contact for homes, smart homes, companies and industrial sites.",
+      "Residential and industrial electrical, plumbing and air conditioning, home automation, security cameras, swimming pools, IT networking and solar energy: a single point of contact for homes, smart homes, companies and industrial workshops.",
     badges: [
       { icon: "Clock", label: "Fast response" },
       { icon: "BadgeCheck", label: "Free quote" },
@@ -101,7 +101,7 @@ export const en: Dictionary = {
     eyebrow: "Our services",
     title: "8 specialties, one team",
     subtitle:
-      "Qualified technicians to install, maintain and repair your equipment in homes, smart homes and businesses.",
+      "Qualified technicians to install, maintain and repair your equipment in homes, smart homes, businesses and industrial workshops.",
   },
 
   services: [
@@ -301,7 +301,7 @@ export const en: Dictionary = {
       {
         icon: "Users",
         title: "Multi-trade expertise",
-        text: "One point of contact for electrical, plumbing, smart home, air conditioning, solar and more.",
+        text: "One point of contact for electrical, plumbing, security cameras, smart home, air conditioning, swimming pools, IT networking and solar.",
       },
       {
         icon: "BadgeCheck",
