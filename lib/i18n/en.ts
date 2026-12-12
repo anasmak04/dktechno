@@ -13,7 +13,7 @@ export const en: Dictionary = {
     hours: "Mon – Sat: 8:30 am – 7:00 pm",
     tagline: "Your technical solutions, from A to Z",
     shortDescription:
-      "Electrical, plumbing, CCTV, air conditioning, swimming pools, networking and solar energy: one company for all your technical work in Morocco.",
+      "General and industrial electrical work, plumbing, home automation, CCTV, air conditioning, swimming pools, networking and solar energy: one company for all your technical work in Morocco, for homes, smart homes and businesses.",
   },
 
   whatsapp: {
@@ -22,12 +22,17 @@ export const en: Dictionary = {
   },
 
   seo: {
-    title: "DK Technologies | Electrical, Plumbing, Air Conditioning & Solar in Morocco",
+    title: "DK Technologies | Electrical, Plumbing, Smart Home, Air Conditioning & Solar in Morocco",
     description:
-      "DK Technologies: electrical work, plumbing, CCTV camera installation, air conditioning, swimming pools, IT networking and solar energy in Morocco. Free quote, fast service.",
+      "DK Technologies: general and industrial electrical work, plumbing, home automation (smart home), CCTV camera installation, air conditioning, swimming pools, IT networking and solar energy in Morocco, for homes, smart homes and businesses. Free quote, fast service.",
     keywords: [
       "electrician Morocco",
+      "industrial electrical Morocco",
       "plumber Morocco",
+      "home automation Morocco",
+      "smart home",
+      "industrial air conditioning",
+      "industrial plumbing",
       "CCTV installation",
       "air conditioning Morocco",
       "swimming pool maintenance",
@@ -78,21 +83,23 @@ export const en: Dictionary = {
   },
 
   hero: {
-    eyebrow: "Multi-service company in Morocco",
+    eyebrow: "Homes, smart homes and businesses in Morocco",
     title: "Your technical solutions, from A to Z",
     subtitle:
-      "Electrical, plumbing, security cameras, air conditioning, swimming pools, IT networking and solar energy: a single point of contact for companies, villas, apartments, furnished apartments, shops and hotels.",
+      "Residential and industrial electrical, plumbing and air conditioning, home automation, security cameras, swimming pools, IT networking and solar energy: a single point of contact for homes, smart homes, companies and industrial sites.",
     badges: [
       { icon: "Clock", label: "Fast response" },
       { icon: "BadgeCheck", label: "Free quote" },
       { icon: "ShieldCheck", label: "Guaranteed work" },
+      { icon: "Factory", label: "Residential & industrial" },
     ],
   },
 
   servicesSection: {
     eyebrow: "Our services",
-    title: "7 specialties, one team",
-    subtitle: "Qualified technicians to install, maintain and repair your equipment.",
+    title: "8 specialties, one team",
+    subtitle:
+      "Qualified technicians to install, maintain and repair your equipment in homes, smart homes and businesses.",
   },
 
   services: [
@@ -101,11 +108,12 @@ export const en: Dictionary = {
       title: "Electrical",
       icon: "Zap",
       short:
-        "Electrical installation, code compliance upgrades and repairs for houses, apartments and commercial premises.",
+        "General electrical work: residential, commercial and industrial. Installation, code compliance and repairs for homes and businesses.",
       description:
-        "Our electricians handle new installations and renovations in line with current standards. From a simple repair to fully equipping a building, we deliver clean, safe and lasting work.",
+        "Our electricians work on every type of building: houses, apartments, offices, shops, factories and workshops. New installations, renovations or repairs, we deliver clean, safe work that meets current standards.",
       features: [
         "Complete electrical installation (new build and renovation)",
+        "Industrial electrical work: control cabinets, power panels, motors",
         "Code compliance and electrical panel replacement",
         "Indoor, outdoor and LED lighting",
         "Sockets, switches and dedicated circuits",
@@ -118,10 +126,12 @@ export const en: Dictionary = {
       slug: "plomberie",
       title: "Plumbing",
       icon: "Wrench",
-      short: "Sanitary installation, leak repair and water heaters, with a fast response.",
+      short:
+        "General plumbing for homes and businesses: water networks, sanitary fixtures, leaks and water heaters.",
       description:
-        "From the bathroom to the kitchen, we take care of all your plumbing work: installation, replacement and repair, using quality materials to avoid unpleasant surprises.",
+        "From homes to commercial and industrial premises, we take care of all your plumbing work: water supply and drainage networks, installation, replacement and repair, using quality materials to avoid unpleasant surprises.",
       features: [
+        "Water networks for homes, offices and industrial sites",
         "Sanitary installation and renovation",
         "Leak detection and repair",
         "Water heater installation and servicing",
@@ -136,7 +146,7 @@ export const en: Dictionary = {
       title: "CCTV Cameras",
       icon: "Cctv",
       short:
-        "HD video surveillance systems with remote viewing on your smartphone, to protect your property and premises.",
+        "HD video surveillance with remote viewing on your smartphone, for homes, smart homes and businesses.",
       description:
         "Protect your home, shop or business with a video surveillance system tailored to your needs. We survey your site, install the cameras and set up remote viewing on your phone.",
       features: [
@@ -153,11 +163,14 @@ export const en: Dictionary = {
       slug: "climatisation",
       title: "Air Conditioning",
       icon: "Snowflake",
-      short: "Air conditioner installation, servicing and repair for year-round comfort.",
+      short:
+        "Residential and industrial air conditioning: installation, servicing and repair for homes and businesses.",
       description:
-        "We help you choose the equipment best suited to your space and budget, then provide a careful installation and regular servicing to extend the life of your units.",
+        "From a single apartment to offices, shops and industrial sites, we help you choose the equipment best suited to your space and budget, then provide a careful installation and regular servicing to extend the life of your units.",
       features: [
         "Split, multi-split and ducted AC installation",
+        "Industrial and central air conditioning (VRF, cabinets, rooftop units)",
+        "Smart home integration (remote control)",
         "Periodic servicing and cleaning",
         "Repairs and fault diagnosis",
         "Refrigerant gas recharge",
@@ -170,7 +183,7 @@ export const en: Dictionary = {
       title: "Swimming Pools",
       icon: "Waves",
       short:
-        "Pool equipment, filtration and maintenance for healthy water and reliable installations.",
+        "Pool equipment, filtration and maintenance for villas, hotels and residences, with optional smart control.",
       description:
         "We install and maintain your pool's technical equipment: pumps, filtration, lighting and water treatment, so you can enjoy clear water with peace of mind.",
       features: [
@@ -187,7 +200,7 @@ export const en: Dictionary = {
       slug: "reseau-informatique",
       title: "Networking",
       icon: "Network",
-      short: "IT cabling, Wi-Fi and network racks for fast, stable networks.",
+      short: "Cabling, Wi-Fi and network racks for businesses, homes and smart homes.",
       description:
         "We design and install the network infrastructure of your offices, shops and homes: structured cabling, high-performance Wi-Fi and active equipment, for a reliable connection everywhere.",
       features: [
@@ -204,7 +217,7 @@ export const en: Dictionary = {
       title: "Solar Energy",
       icon: "SolarPanel",
       short:
-        "Photovoltaic panels, solar pumping and solar water heaters to cut your bills for good.",
+        "Residential and industrial solar: panels, pumping and water heaters for homes, businesses and farms.",
       description:
         "Make the most of Morocco's exceptional sunshine. We size and install your solar system, grid-tied or off-grid, to lower your electricity bills and increase your energy independence.",
       features: [
@@ -217,18 +230,36 @@ export const en: Dictionary = {
       ],
       image: "/images/services/energie-solaire.jpg",
     },
+    {
+      slug: "domotique",
+      title: "Smart Home",
+      icon: "HouseWifi",
+      short:
+        "Home automation: control lighting, shutters, air conditioning and security from your smartphone.",
+      description:
+        "Make your home, villa or offices smart. We install and program home automation systems that automate lighting, shutters, air conditioning and security, for more comfort, safety and energy savings.",
+      features: [
+        "Smart lighting and mood scenes",
+        "Motorized shutters, curtains and gates",
+        "Air conditioning and heating control",
+        "Alarms, sensors and smart locks",
+        "Remote control from your smartphone and voice commands",
+        "Scheduling and energy consumption monitoring",
+      ],
+      image: "/images/services/domotique.jpg",
+    },
   ],
 
   about: {
     eyebrow: "About us",
     title: "Why choose us?",
     intro:
-      "DK Technologies supports homeowners and businesses with all their technical work. Led by Mohammed Doukkali, our team brings several trades together to offer you a complete service, from the initial study to after-sales support.",
+      "DK Technologies supports homeowners, smart home owners and businesses with all their technical work, from residential to industrial. Led by Mohammed Doukkali, our team brings several trades together to offer you a complete service, from the initial study to after-sales support.",
     points: [
       {
         icon: "Users",
         title: "Multi-trade expertise",
-        text: "One point of contact for electrical, plumbing, air conditioning, solar and more.",
+        text: "One point of contact for electrical, plumbing, smart home, air conditioning, solar and more.",
       },
       {
         icon: "BadgeCheck",
@@ -249,6 +280,8 @@ export const en: Dictionary = {
     clientsTitle: "We work with",
     clients: [
       { icon: "Building2", label: "Companies and offices" },
+      { icon: "Factory", label: "Factories and industrial sites" },
+      { icon: "HouseWifi", label: "Smart homes" },
       { icon: "House", label: "Villas" },
       { icon: "Building2", label: "Apartments" },
       { icon: "BedDouble", label: "Furnished apartments" },
@@ -308,7 +341,7 @@ export const en: Dictionary = {
     { value: 350, suffix: "+", label: "Completed projects" },
     { value: 300, suffix: "+", label: "Satisfied clients" },
     { value: 10, suffix: "+", label: "Years of experience" },
-    { value: 7, suffix: "", label: "Specialties" },
+    { value: 8, suffix: "", label: "Specialties" },
   ],
 
   testimonialsSection: { eyebrow: "Testimonials", title: "They trusted us" },
@@ -374,7 +407,7 @@ export const en: Dictionary = {
 
   footer: {
     description:
-      "Moroccan technical services company: electrical, plumbing, CCTV, air conditioning, swimming pools, networking and solar energy.",
+      "Moroccan technical services company: residential and industrial electrical, plumbing and air conditioning, smart home, CCTV, swimming pools, networking and solar energy, for homes, smart homes and businesses.",
     servicesTitle: "Services",
     contactTitle: "Contact",
     linksTitle: "Quick links",

@@ -66,4 +66,5 @@ export const serviceSlugs = [
   "piscine",
   "reseau-informatique",
   "energie-solaire",
+  "domotique",
 ] as const;

@@ -13,7 +13,7 @@ export const fr: Dictionary = {
     hours: "Lun – Sam : 8h30 – 19h00",
     tagline: "Vos solutions techniques, de A à Z",
     shortDescription:
-      "Électricité, plomberie, vidéosurveillance, climatisation, piscine, réseau et énergie solaire : une seule entreprise pour tous vos travaux techniques au Maroc.",
+      "Électricité générale et industrielle, plomberie, domotique, vidéosurveillance, climatisation, piscine, réseau et énergie solaire : une seule entreprise pour tous vos travaux techniques au Maroc, pour les maisons, les maisons intelligentes et les entreprises.",
   },
 
   whatsapp: {
@@ -22,12 +22,17 @@ export const fr: Dictionary = {
   },
 
   seo: {
-    title: "DK Technologies | Électricité, Plomberie, Climatisation, Solaire au Maroc",
+    title: "DK Technologies | Électricité, Plomberie, Domotique, Climatisation, Solaire au Maroc",
     description:
-      "DK Technologies : électricité, plomberie, installation de caméras de surveillance, climatisation, piscine, réseau informatique et énergie solaire au Maroc. Devis gratuit, intervention rapide.",
+      "DK Technologies : électricité générale et industrielle, plomberie, domotique (maison intelligente), installation de caméras de surveillance, climatisation, piscine, réseau informatique et énergie solaire au Maroc, pour particuliers, maisons intelligentes et entreprises. Devis gratuit, intervention rapide.",
     keywords: [
       "électricien Maroc",
+      "électricité industrielle Maroc",
       "plombier Maroc",
+      "domotique Maroc",
+      "maison intelligente",
+      "climatisation industrielle",
+      "plomberie industrielle",
       "installation caméras surveillance",
       "climatisation Maroc",
       "piscine",
@@ -78,22 +83,23 @@ export const fr: Dictionary = {
   },
 
   hero: {
-    eyebrow: "Entreprise multi-services au Maroc",
+    eyebrow: "Maisons, maisons intelligentes et entreprises au Maroc",
     title: "Vos solutions techniques, de A à Z",
     subtitle:
-      "Électricité, plomberie, caméras de surveillance, climatisation, piscine, réseau informatique et énergie solaire : un seul interlocuteur pour entreprises, villas, appartements, appartements meublés, commerces et hôtels.",
+      "Électricité, plomberie et climatisation résidentielles et industrielles, domotique, caméras de surveillance, piscine, réseau informatique et énergie solaire : un seul interlocuteur pour les maisons, les maisons intelligentes, les entreprises et les sites industriels.",
     badges: [
       { icon: "Clock", label: "Intervention rapide" },
       { icon: "BadgeCheck", label: "Devis gratuit" },
       { icon: "ShieldCheck", label: "Travail garanti" },
+      { icon: "Factory", label: "Résidentiel et industriel" },
     ],
   },
 
   servicesSection: {
     eyebrow: "Nos services",
-    title: "7 spécialités, une seule équipe",
+    title: "8 spécialités, une seule équipe",
     subtitle:
-      "Des techniciens qualifiés pour l'installation, l'entretien et le dépannage de vos équipements.",
+      "Des techniciens qualifiés pour l'installation, l'entretien et le dépannage de vos équipements, dans les maisons, les maisons intelligentes et les entreprises.",
   },
 
   services: [
@@ -102,11 +108,12 @@ export const fr: Dictionary = {
       title: "Électricité",
       icon: "Zap",
       short:
-        "Installation, mise aux normes et dépannage électrique pour maisons, appartements et locaux professionnels.",
+        "Électricité générale : résidentielle, tertiaire et industrielle. Installation, mise aux normes et dépannage pour particuliers et entreprises.",
       description:
-        "Nos électriciens réalisent vos installations neuves comme vos rénovations, dans le respect des normes en vigueur. Du simple dépannage à l'équipement complet d'un bâtiment, nous assurons un travail propre, sécurisé et durable.",
+        "Nos électriciens interviennent sur tous types de bâtiments : maisons, appartements, bureaux, commerces, usines et ateliers. Installations neuves, rénovations ou dépannages, nous assurons un travail propre, sécurisé et conforme aux normes en vigueur.",
       features: [
         "Installation électrique complète (neuf et rénovation)",
+        "Électricité industrielle : armoires, tableaux de puissance, moteurs",
         "Mise aux normes et remplacement de tableaux électriques",
         "Éclairage intérieur et extérieur, LED",
         "Prises, interrupteurs et circuits spécialisés",
@@ -120,10 +127,11 @@ export const fr: Dictionary = {
       title: "Plomberie",
       icon: "Wrench",
       short:
-        "Installation sanitaire, réparation de fuites et chauffe-eau, avec une intervention rapide.",
+        "Plomberie générale pour particuliers et entreprises : réseaux d'eau, sanitaire, fuites et chauffe-eau.",
       description:
-        "De la salle de bain à la cuisine, nous prenons en charge l'ensemble de vos travaux de plomberie : installation, remplacement et réparation, avec du matériel de qualité pour éviter les mauvaises surprises.",
+        "Des logements aux locaux professionnels et industriels, nous prenons en charge l'ensemble de vos travaux de plomberie : réseaux d'alimentation et d'évacuation, installation, remplacement et réparation, avec du matériel de qualité pour éviter les mauvaises surprises.",
       features: [
+        "Réseaux d'eau pour logements, bureaux et sites industriels",
         "Installation et rénovation sanitaire",
         "Détection et réparation de fuites",
         "Installation et entretien de chauffe-eau",
@@ -138,7 +146,7 @@ export const fr: Dictionary = {
       title: "Installation Caméras",
       icon: "Cctv",
       short:
-        "Systèmes de vidéosurveillance HD avec accès à distance sur smartphone, pour vos biens et vos locaux.",
+        "Vidéosurveillance HD avec accès à distance sur smartphone, pour maisons, maisons intelligentes et entreprises.",
       description:
         "Protégez votre maison, votre commerce ou votre entreprise avec un système de vidéosurveillance adapté. Nous étudions votre site, installons les caméras et configurons la consultation à distance sur votre téléphone.",
       features: [
@@ -156,11 +164,13 @@ export const fr: Dictionary = {
       title: "Climatisation",
       icon: "Snowflake",
       short:
-        "Installation, entretien et réparation de climatiseurs pour un confort optimal toute l'année.",
+        "Climatisation résidentielle et industrielle : installation, entretien et réparation pour maisons et entreprises.",
       description:
-        "Nous vous conseillons sur le choix de l'équipement le plus adapté à votre espace et à votre budget, puis nous assurons une installation soignée et un entretien régulier pour prolonger la durée de vie de vos appareils.",
+        "Du simple appartement aux bureaux, commerces et sites industriels, nous vous conseillons sur l'équipement le plus adapté à votre espace et à votre budget, puis nous assurons une installation soignée et un entretien régulier pour prolonger la durée de vie de vos appareils.",
       features: [
         "Installation de climatiseurs split, multi-split et gainables",
+        "Climatisation industrielle et centralisée (VRV / DRV, armoires, rooftops)",
+        "Intégration à la domotique (pilotage à distance)",
         "Entretien et nettoyage périodique",
         "Réparation et diagnostic de pannes",
         "Recharge de gaz réfrigérant",
@@ -173,7 +183,7 @@ export const fr: Dictionary = {
       title: "Piscine",
       icon: "Waves",
       short:
-        "Équipement, filtration et entretien de piscines pour une eau saine et des installations fiables.",
+        "Équipement, filtration et entretien de piscines pour villas, hôtels et résidences, avec pilotage connecté possible.",
       description:
         "Nous installons et entretenons les équipements techniques de votre piscine : pompes, filtration, éclairage et traitement de l'eau, pour profiter d'une eau claire en toute tranquillité.",
       features: [
@@ -191,7 +201,7 @@ export const fr: Dictionary = {
       title: "Réseau",
       icon: "Network",
       short:
-        "Câblage informatique, Wi-Fi et baies de brassage pour des réseaux rapides et stables.",
+        "Câblage, Wi-Fi et baies de brassage pour entreprises, maisons et maisons intelligentes.",
       description:
         "Nous concevons et installons l'infrastructure réseau de vos bureaux, commerces et habitations : câblage structuré, Wi-Fi performant et équipements actifs, pour une connexion fiable partout.",
       features: [
@@ -208,7 +218,7 @@ export const fr: Dictionary = {
       title: "Énergie Solaire",
       icon: "SolarPanel",
       short:
-        "Panneaux photovoltaïques, pompage et chauffe-eau solaires pour réduire durablement vos factures.",
+        "Solaire résidentiel et industriel : panneaux, pompage et chauffe-eau pour maisons, entreprises et exploitations.",
       description:
         "Profitez de l'ensoleillement exceptionnel du Maroc. Nous dimensionnons et installons votre système solaire, raccordé au réseau ou autonome, pour réduire vos factures d'électricité et gagner en autonomie.",
       features: [
@@ -221,18 +231,36 @@ export const fr: Dictionary = {
       ],
       image: "/images/services/energie-solaire.jpg",
     },
+    {
+      slug: "domotique",
+      title: "Domotique",
+      icon: "HouseWifi",
+      short:
+        "Maison intelligente : pilotez éclairage, volets, climatisation et sécurité depuis votre smartphone.",
+      description:
+        "Rendez votre maison, votre villa ou vos bureaux intelligents. Nous installons et programmons des systèmes domotiques qui automatisent l'éclairage, les volets, la climatisation et la sécurité, pour plus de confort, de sécurité et d'économies d'énergie.",
+      features: [
+        "Éclairage intelligent et scénarios d'ambiance",
+        "Volets roulants, rideaux et portails motorisés",
+        "Pilotage de la climatisation et du chauffage",
+        "Alarme, détecteurs et serrures connectées",
+        "Contrôle à distance sur smartphone et commande vocale",
+        "Programmation et suivi de la consommation d'énergie",
+      ],
+      image: "/images/services/domotique.jpg",
+    },
   ],
 
   about: {
     eyebrow: "À propos",
     title: "Pourquoi nous choisir ?",
     intro:
-      "DK Technologies accompagne particuliers et professionnels dans tous leurs travaux techniques. Sous la direction de Mohammed Doukkali, notre équipe réunit plusieurs corps de métier pour vous offrir un service complet, de l'étude jusqu'au service après-vente.",
+      "DK Technologies accompagne les particuliers, les propriétaires de maisons intelligentes et les entreprises dans tous leurs travaux techniques, du résidentiel à l'industriel. Sous la direction de Mohammed Doukkali, notre équipe réunit plusieurs corps de métier pour vous offrir un service complet, de l'étude jusqu'au service après-vente.",
     points: [
       {
         icon: "Users",
         title: "Expertise multi-métiers",
-        text: "Un seul interlocuteur pour l'électricité, la plomberie, la climatisation, le solaire et plus encore.",
+        text: "Un seul interlocuteur pour l'électricité, la plomberie, la domotique, la climatisation, le solaire et plus encore.",
       },
       {
         icon: "BadgeCheck",
@@ -253,6 +281,8 @@ export const fr: Dictionary = {
     clientsTitle: "Nous intervenons pour",
     clients: [
       { icon: "Building2", label: "Entreprises et bureaux" },
+      { icon: "Factory", label: "Usines et sites industriels" },
+      { icon: "HouseWifi", label: "Maisons intelligentes" },
       { icon: "House", label: "Villas" },
       { icon: "Building2", label: "Appartements" },
       { icon: "BedDouble", label: "Appartements meublés" },
@@ -312,7 +342,7 @@ export const fr: Dictionary = {
     { value: 350, suffix: "+", label: "Projets réalisés" },
     { value: 300, suffix: "+", label: "Clients satisfaits" },
     { value: 10, suffix: "+", label: "Années d'expérience" },
-    { value: 7, suffix: "", label: "Spécialités" },
+    { value: 8, suffix: "", label: "Spécialités" },
   ],
 
   testimonialsSection: { eyebrow: "Témoignages", title: "Ils nous ont fait confiance" },
@@ -378,7 +408,7 @@ export const fr: Dictionary = {
 
   footer: {
     description:
-      "Entreprise marocaine de travaux techniques : électricité, plomberie, vidéosurveillance, climatisation, piscine, réseau et énergie solaire.",
+      "Entreprise marocaine de travaux techniques : électricité, plomberie et climatisation résidentielles et industrielles, domotique, vidéosurveillance, piscine, réseau et énergie solaire, pour maisons, maisons intelligentes et entreprises.",
     servicesTitle: "Services",
     contactTitle: "Contact",
     linksTitle: "Navigation",

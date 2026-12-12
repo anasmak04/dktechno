@@ -3,7 +3,7 @@ import { ServicePage } from "@/components/pages/ServicePage";
 import { serviceMetadata } from "@/lib/metadata";
 import { serviceSlugs } from "@/lib/site-config";
 
-// Seules les 7 pages de services existent (requis aussi pour l'export statique).
+// Seules les 8 pages de services existent (requis aussi pour l'export statique).
 export const dynamicParams = false;
 
 export function generateStaticParams() {

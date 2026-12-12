@@ -1,7 +1,7 @@
 import type { IconName } from "@/lib/icons";
 
 export type ServiceIconName =
-  "Zap" | "Wrench" | "Cctv" | "Snowflake" | "Waves" | "Network" | "SolarPanel";
+  "Zap" | "Wrench" | "Cctv" | "Snowflake" | "Waves" | "Network" | "SolarPanel" | "HouseWifi";
 
 export type Service = {
   slug: string;
