@@ -9,6 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { buttonStyles } from "@/components/ui/button-styles";
 import {
+  asset,
   company,
   getService,
   seo,
@@ -19,6 +20,9 @@ import {
   ui,
   whatsappHref,
 } from "@/lib/site-config";
+
+// Seules les 7 pages de services existent (requis aussi pour l'export statique).
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -144,7 +148,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <Reveal delay={0.1}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl shadow-brand-deep/10">
               <Image
-                src={service.image}
+                src={asset(service.image)}
                 alt={`${service.title} — ${company.name}`}
                 fill
                 priority

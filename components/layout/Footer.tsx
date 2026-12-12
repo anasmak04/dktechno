@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { cacheLife } from "next/cache";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Logo } from "@/components/ui/Logo";
@@ -14,15 +13,10 @@ import {
   whatsappHref,
 } from "@/lib/site-config";
 
-async function getCurrentYear() {
-  "use cache";
-  cacheLife("max");
-  return new Date().getFullYear();
-}
+/** Année de build (définie dans next.config.ts) : compatible avec l'export statique. */
+const year = process.env.NEXT_PUBLIC_BUILD_YEAR;
 
-export async function Footer() {
-  const year = await getCurrentYear();
-
+export function Footer() {
   return (
     <footer className="bg-brand-deep text-white">
       <div className="h-1.5 bg-linear-to-r from-brand-blue via-brand-light to-brand-orange" />

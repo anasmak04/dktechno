@@ -62,6 +62,9 @@ export const company = {
     "كهرباء، ترصيص، كاميرات المراقبة، تكييف الهواء، المسابح، الشبكات المعلوماتية والطاقة الشمسية: شركة واحدة لجميع أشغالكم التقنية بالمغرب.",
 } as const;
 
+/** Préfixe un chemin de /public avec le basePath (nécessaire pour next/image sur GitHub Pages). */
+export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+
 export const telHref = (tel: string) => `tel:${tel}`;
 export const mailHref = `mailto:${company.email}`;
 

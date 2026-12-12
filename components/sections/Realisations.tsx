@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { projects, projectsSection, services, ui } from "@/lib/site-config";
+import { asset, projects, projectsSection, services, ui } from "@/lib/site-config";
 
 const serviceTitle = (slug: string) => services.find((s) => s.slug === slug)?.title ?? slug;
 
@@ -70,7 +70,7 @@ export function Realisations() {
                 className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-brand-gray shadow-sm"
               >
                 <Image
-                  src={p.image}
+                  src={asset(p.image)}
                   alt={`${p.title} — ${serviceTitle(p.service)}`}
                   fill
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
