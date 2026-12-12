@@ -5,7 +5,7 @@ import { processSection } from "@/lib/site-config";
 
 export function Process() {
   return (
-    <section aria-labelledby="process-title" className="bg-brand-gray py-20 sm:py-24">
+    <section aria-labelledby="process-title" className="bg-brand-gray py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           id="process-title"
@@ -15,14 +15,14 @@ export function Process() {
         <div className="relative">
           <div
             aria-hidden="true"
-            className="absolute top-8 right-[12.5%] left-[12.5%] hidden h-0.5 bg-linear-to-r from-brand-blue via-brand-light to-brand-orange lg:block"
+            className="absolute top-8 right-[12.5%] left-[12.5%] hidden h-0.5 bg-linear-to-r from-brand-blue rtl:bg-linear-to-l via-brand-light to-brand-orange lg:block"
           />
           <ol className="relative grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {processSection.steps.map((s, i) => (
               <Reveal as="li" key={s.title} delay={i * 0.1} className="relative text-center">
                 <span className="relative mx-auto grid size-16 place-items-center rounded-full bg-white text-brand-blue shadow-md ring-4 ring-brand-gray">
                   <Icon name={s.icon} className="size-7" />
-                  <span className="absolute -top-1 -right-1 grid size-6 place-items-center rounded-full bg-brand-red text-xs font-bold text-white">
+                  <span className="absolute -end-1 -top-1 grid size-6 place-items-center rounded-full bg-brand-red text-xs font-bold text-white">
                     {i + 1}
                   </span>
                 </span>

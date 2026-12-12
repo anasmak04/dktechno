@@ -5,7 +5,7 @@ import { about, company } from "@/lib/site-config";
 
 export function About() {
   return (
-    <section id="a-propos" aria-labelledby="about-title" className="bg-white py-20 sm:py-24">
+    <section id="a-propos" aria-labelledby="about-title" className="bg-white py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           id="about-title"
@@ -26,7 +26,7 @@ export function About() {
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-10 text-center text-muted">
+        <Reveal className="mt-6 text-center text-muted">
           <p>
             <span className="font-semibold text-brand-deep">{company.manager}</span> —{" "}
             {company.managerTitle}

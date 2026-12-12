@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
-import { stats } from "@/lib/site-config";
+import { stats, ui } from "@/lib/site-config";
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -37,12 +37,12 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 export function Stats() {
   return (
     <section
-      aria-label="Chiffres clés"
-      className="relative overflow-hidden bg-linear-to-r from-brand-deep via-brand-blue to-brand-light py-16 text-white"
+      aria-label={ui.statsLabel}
+      className="relative overflow-hidden bg-linear-to-r from-brand-deep via-brand-blue to-brand-light py-10 sm:py-12 text-white"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 size-72 rounded-full bg-brand-orange/25 blur-3xl"
+        className="pointer-events-none absolute -top-24 end-0 size-72 rounded-full bg-brand-orange/25 blur-3xl"
       />
       <dl className="relative mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
         {stats.map((s) => (

@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, MessageCircle, Phone, X } from "lucide-react";
+import { Mail, Menu, Phone, X } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Logo } from "@/components/ui/Logo";
 import {
+  mailHref,
   company,
   defaultWhatsappMessage,
   navLinks,
@@ -48,7 +50,7 @@ export function Header() {
           <Logo />
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden lg:block">
+        <nav aria-label={ui.mainNav} className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {navLinks.map((l) => (
               <li key={l.href}>
@@ -71,7 +73,7 @@ export function Header() {
             <Phone className="size-4" aria-hidden="true" />
             <span className="hidden sm:inline">{ui.call}</span>
             <span className="sr-only sm:hidden">
-              {ui.call} {mainPhone.display}
+              {ui.call} <span dir="ltr">{mainPhone.display}</span>
             </span>
           </a>
           <button
@@ -104,7 +106,7 @@ export function Header() {
               id="menu-mobile"
               role="dialog"
               aria-modal="true"
-              aria-label="Menu"
+              aria-label={ui.menu}
               className="fixed inset-y-0 right-0 z-50 flex h-dvh w-[85%] max-w-sm flex-col bg-white shadow-2xl lg:hidden"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
@@ -123,7 +125,7 @@ export function Header() {
                   <X className="size-6" aria-hidden="true" />
                 </button>
               </div>
-              <nav aria-label="Navigation mobile" className="flex-1 overflow-y-auto px-4 py-6">
+              <nav aria-label={ui.mobileNav} className="flex-1 overflow-y-auto px-4 py-6">
                 <ul className="space-y-1">
                   {navLinks.map((l, i) => (
                     <motion.li
@@ -151,7 +153,7 @@ export function Header() {
                     className="flex items-center justify-center gap-2 rounded-full bg-brand-blue px-5 py-3 font-semibold text-white hover:bg-brand-deep"
                   >
                     <Phone className="size-5" aria-hidden="true" />
-                    {p.display}
+                    <span dir="ltr">{p.display}</span>
                   </a>
                 ))}
                 <a
@@ -160,8 +162,17 @@ export function Header() {
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 rounded-full bg-whatsapp px-5 py-3 font-semibold text-white hover:brightness-95"
                 >
-                  <MessageCircle className="size-5" aria-hidden="true" />
+                  <WhatsAppIcon className="size-5" />
                   {ui.whatsapp}
+                </a>
+                <a
+                  href={mailHref}
+                  className="flex items-center justify-center gap-2 rounded-full border-2 border-brand-blue px-5 py-2.5 font-semibold text-brand-blue hover:bg-brand-gray"
+                >
+                  <Mail className="size-5" aria-hidden="true" />
+                  <span dir="ltr" className="truncate text-sm">
+                    {company.email}
+                  </span>
                 </a>
               </div>
             </motion.div>

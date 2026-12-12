@@ -10,7 +10,7 @@ export function Services() {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="bg-brand-gray py-20 sm:py-24"
+      className="bg-brand-gray py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading id="services-title" {...servicesSection} />
@@ -29,7 +29,7 @@ export function Services() {
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue group-hover:text-brand-red">
                   {ui.learnMore}
                   <ArrowRight
-                    className="size-4 transition-transform group-hover:translate-x-1"
+                    className="size-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
                     aria-hidden="true"
                   />
                 </span>

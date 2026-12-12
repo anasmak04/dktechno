@@ -25,12 +25,13 @@ export function LocalBusinessJsonLd() {
       "@type": "ContactPoint",
       telephone: p.tel,
       contactType: "customer service",
-      availableLanguage: ["French", "Arabic"],
+      availableLanguage: ["Arabic", "French"],
       areaServed: company.countryCode,
     })),
     employee: {
       "@type": "Person",
       name: company.manager,
+      alternateName: company.managerLatin,
       jobTitle: company.managerTitle,
     },
     hasOfferCatalog: {

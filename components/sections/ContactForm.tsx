@@ -1,19 +1,31 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, MessageCircle } from "lucide-react";
-import { contactSection, services, whatsappHref } from "@/lib/site-config";
+import { CheckCircle2 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { contactSection, DEFAULT_DIAL_CODE, services, whatsappHref } from "@/lib/site-config";
 
 const t = contactSection.form;
 
 type Fields = { name: string; phone: string; email: string; service: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
 
+/** Normalise un numéro : supprime espaces/séparateurs, 00 → +, +2120… → +212… */
+function normalizePhone(raw: string) {
+  let p = raw.replace(/[\s.\-()]/g, "").replace(/^00/, "+");
+  if (p.startsWith("+2120")) p = "+212" + p.slice(5);
+  return p;
+}
+
+function isValidPhone(raw: string) {
+  const p = normalizePhone(raw);
+  return /^\+212[5-7]\d{8}$/.test(p) || /^0[5-7]\d{8}$/.test(p) || /^\+(?!212)\d{8,14}$/.test(p);
+}
+
 function validate(f: Fields): Errors {
   const e: Errors = {};
   if (f.name.trim().length < 2) e.name = t.errors.name;
-  const phone = f.phone.replace(/[\s.\-()]/g, "");
-  if (!/^(\+|00)?\d{9,15}$/.test(phone)) e.phone = t.errors.phone;
+  if (!isValidPhone(f.phone)) e.phone = t.errors.phone;
   if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim()))
     e.email = t.errors.email;
   if (!f.service) e.service = t.errors.service;
@@ -27,7 +39,7 @@ const inputBase =
 export function ContactForm({ defaultService = "" }: { defaultService?: string }) {
   const [fields, setFields] = useState<Fields>({
     name: "",
-    phone: "",
+    phone: `${DEFAULT_DIAL_CODE} `,
     email: "",
     service: defaultService,
     message: "",
@@ -56,12 +68,12 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
     const lines = [
       t.whatsappIntro,
       "",
-      `${t.name} : ${fields.name.trim()}`,
-      `${t.phone} : ${fields.phone.trim()}`,
-      fields.email.trim() ? `Email : ${fields.email.trim()}` : null,
-      `${t.service} : ${serviceTitle}`,
+      `${t.name}: ${fields.name.trim()}`,
+      `${t.phone}: ${normalizePhone(fields.phone)}`,
+      fields.email.trim() ? `${t.emailShort}: ${fields.email.trim()}` : null,
+      `${t.service}: ${serviceTitle}`,
       "",
-      `${t.message} : ${fields.message.trim()}`,
+      `${t.message}: ${fields.message.trim()}`,
     ].filter((l) => l !== null);
     const url = whatsappHref(lines.join("\n"));
     const win = window.open(url, "_blank");
@@ -121,6 +133,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
           </label>
           <input
             type="tel"
+            dir="ltr"
             inputMode="tel"
             autoComplete="tel"
             required
@@ -135,6 +148,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
           </label>
           <input
             type="email"
+            dir="ltr"
             autoComplete="email"
             placeholder={t.emailPlaceholder}
             {...field("email")}
@@ -176,7 +190,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
         type="submit"
         className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-4 text-base font-semibold text-white shadow-lg shadow-black/10 transition hover:brightness-95 sm:w-auto"
       >
-        <MessageCircle className="size-5" aria-hidden="true" />
+        <WhatsAppIcon className="size-5" />
         {t.submit}
       </button>
 

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { projects, projectsSection, services } from "@/lib/site-config";
+import { projects, projectsSection, services, ui } from "@/lib/site-config";
 
 const serviceTitle = (slug: string) => services.find((s) => s.slug === slug)?.title ?? slug;
 
@@ -22,7 +22,7 @@ export function Realisations() {
     <section
       id="realisations"
       aria-labelledby="realisations-title"
-      className="bg-white py-20 sm:py-24"
+      className="bg-white py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -34,8 +34,8 @@ export function Realisations() {
 
         <div
           role="group"
-          aria-label="Filtrer les réalisations par service"
-          className="-mx-4 mb-10 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0"
+          aria-label={ui.filterLabel}
+          className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0"
         >
           {filters.map((f) => {
             const active = filter === f.value;
@@ -77,9 +77,7 @@ export function Realisations() {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-brand-deep/90 via-brand-deep/50 to-transparent p-5 pt-16 text-white">
-                  <p className="text-xs font-semibold tracking-wider text-brand-orange uppercase">
-                    {serviceTitle(p.service)}
-                  </p>
+                  <p className="text-xs font-bold text-brand-orange">{serviceTitle(p.service)}</p>
                   <h3 className="mt-1 text-lg font-semibold">{p.title}</h3>
                 </div>
               </motion.li>

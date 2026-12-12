@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { defaultWhatsappMessage, ui, whatsappHref } from "@/lib/site-config";
 
 export function WhatsAppFloat() {
@@ -15,7 +15,7 @@ export function WhatsAppFloat() {
         aria-hidden="true"
         className="absolute inset-0 animate-pulse-ring rounded-full bg-whatsapp motion-reduce:hidden"
       />
-      <MessageCircle className="relative size-7 sm:size-8" aria-hidden="true" />
+      <WhatsAppIcon className="relative size-7 sm:size-8" />
     </a>
   );
 }

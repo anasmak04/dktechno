@@ -1,4 +1,6 @@
-import { Clock, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "./ContactForm";
@@ -17,7 +19,7 @@ function InfoCard({
   title,
   children,
 }: {
-  icon: LucideIcon;
+  icon: ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" }>;
   title: string;
   children: React.ReactNode;
 }) {
@@ -39,7 +41,7 @@ export function Contact({ defaultService }: { defaultService?: string }) {
   const link = "hover:text-brand-red transition-colors";
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-brand-gray py-20 sm:py-24">
+    <section id="contact" aria-labelledby="contact-title" className="bg-brand-gray py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           id="contact-title"
@@ -58,30 +60,30 @@ export function Contact({ defaultService }: { defaultService?: string }) {
                 {company.phones.map((p) => (
                   <li key={p.tel}>
                     <a href={telHref(p.tel)} className={link}>
-                      {p.display}
+                      <span dir="ltr">{p.display}</span>
                     </a>
                   </li>
                 ))}
               </ul>
             </InfoCard>
-            <InfoCard icon={MessageCircle} title={c.whatsapp}>
+            <InfoCard icon={WhatsAppIcon} title={c.whatsapp}>
               <a
                 href={whatsappHref(defaultWhatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={link}
               >
-                {c.whatsappText} · {company.phones[0].display}
+                {c.whatsappText} · <span dir="ltr">{company.phones[0].display}</span>
               </a>
             </InfoCard>
             <InfoCard icon={Mail} title={c.email}>
               <a href={mailHref} className={`${link} break-all`}>
-                {company.email}
+                <span dir="ltr">{company.email}</span>
               </a>
             </InfoCard>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <InfoCard icon={MapPin} title={c.location}>
-                {company.city}, {company.country}
+                {company.city}، {company.country}
               </InfoCard>
               <InfoCard icon={Clock} title={c.hours}>
                 {company.hours}

@@ -84,7 +84,7 @@ export function Logo({
 }) {
   const white = variant === "white";
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+    <span dir="ltr" className={`inline-flex items-center gap-2.5 ${className}`}>
       <span
         className={
           white

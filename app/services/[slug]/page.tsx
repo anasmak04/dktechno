@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2, MessageCircle, Phone } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Contact } from "@/components/sections/Contact";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
@@ -10,6 +11,8 @@ import { buttonStyles } from "@/components/ui/button-styles";
 import {
   company,
   getService,
+  seo,
+  serviceWhatsappMessage,
   services,
   SITE_URL,
   telHref,
@@ -27,10 +30,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  const title = `${service.title} au Maroc`;
+  const title = `${service.title} ${seo.serviceTitleSuffix}`;
   return {
     title,
-    description: `${service.short} Devis gratuit avec ${company.name}.`,
+    description: `${service.short} ${seo.serviceDescriptionSuffix}`,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
       title: `${title} | ${company.name}`,
@@ -47,14 +50,14 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   if (!service) notFound();
 
   const others = services.filter((s) => s.slug !== service.slug);
-  const waMessage = `Bonjour ${company.name}, je souhaite un devis pour : ${service.title}.`;
+  const waMessage = serviceWhatsappMessage(service.title);
 
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Accueil", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/#services` },
+      { "@type": "ListItem", position: 1, name: ui.home, item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: ui.services, item: `${SITE_URL}/#services` },
       {
         "@type": "ListItem",
         position: 3,
@@ -77,21 +80,21 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-32 -right-32 -z-10 size-[26rem] rounded-full bg-brand-orange/30 blur-3xl"
+          className="pointer-events-none absolute -end-32 -top-32 -z-10 size-[26rem] rounded-full bg-brand-orange/30 blur-3xl"
         />
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           <Link
             href="/#services"
             className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-blue-100 hover:text-white"
           >
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            Tous nos services
+            <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
+            {ui.allServices}
           </Link>
           <Reveal>
             <span className="mb-6 grid size-16 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/25">
               <Icon name={service.icon} className="size-8" />
             </span>
-            <h1 id="service-title" className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+            <h1 id="service-title" className="text-3xl leading-snug font-extrabold sm:text-5xl">
               {service.title}
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-relaxed text-blue-50 sm:text-xl">
@@ -100,11 +103,11 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="#contact" className={buttonStyles.accent}>
                 {ui.quote}
-                <ArrowRight className="size-5" aria-hidden="true" />
+                <ArrowRight className="size-5 rtl:rotate-180" aria-hidden="true" />
               </Link>
               <a href={telHref(company.phones[0].tel)} className={buttonStyles.outlineLight}>
                 <Phone className="size-5" aria-hidden="true" />
-                {company.phones[0].display}
+                <span dir="ltr">{company.phones[0].display}</span>
               </a>
               <a
                 href={whatsappHref(waMessage)}
@@ -112,7 +115,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 rel="noopener noreferrer"
                 className={buttonStyles.whatsapp}
               >
-                <MessageCircle className="size-5" aria-hidden="true" />
+                <WhatsAppIcon className="size-5" />
                 {ui.whatsapp}
               </a>
             </div>
@@ -120,7 +123,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </section>
 
-      <section aria-labelledby="included-title" className="bg-white py-16 sm:py-20">
+      <section aria-labelledby="included-title" className="bg-white py-12 sm:py-16">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <Reveal>
             <h2 id="included-title" className="text-3xl font-bold text-brand-deep">
@@ -155,7 +158,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       <section
         aria-labelledby="others-title"
-        className="border-t border-gray-100 bg-white pb-16 sm:pb-20"
+        className="border-t border-gray-100 bg-white pb-12 sm:pb-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 id="others-title" className="mb-6 text-2xl font-bold text-brand-deep">
@@ -173,7 +176,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                   </span>
                   <span className="font-semibold text-brand-deep">{s.title}</span>
                   <ArrowRight
-                    className="ml-auto size-4 text-brand-blue transition-transform group-hover:translate-x-1"
+                    className="ms-auto size-4 text-brand-blue transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
                     aria-hidden="true"
                   />
                 </Link>

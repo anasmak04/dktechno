@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Logo } from "@/components/ui/Logo";
 import {
   company,
@@ -9,6 +10,7 @@ import {
   navLinks,
   services,
   telHref,
+  ui,
   whatsappHref,
 } from "@/lib/site-config";
 
@@ -24,7 +26,7 @@ export async function Footer() {
   return (
     <footer className="bg-brand-deep text-white">
       <div className="h-1.5 bg-linear-to-r from-brand-blue via-brand-light to-brand-orange" />
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="space-y-4">
           <Link href="/" aria-label={company.name} className="inline-block rounded-lg">
             <Logo variant="white" />
@@ -68,7 +70,7 @@ export async function Footer() {
                   className="inline-flex items-center gap-2 hover:text-white"
                 >
                   <Phone className="size-4 shrink-0 text-brand-orange" aria-hidden="true" />
-                  {p.display}
+                  <span dir="ltr">{p.display}</span>
                 </a>
               </li>
             ))}
@@ -78,7 +80,8 @@ export async function Footer() {
                 className="inline-flex items-center gap-2 break-all hover:text-white"
               >
                 <Mail className="size-4 shrink-0 text-brand-orange" aria-hidden="true" />
-                {company.email}
+                <span dir="ltr">{company.email}</span>{" "}
+                <span className="text-blue-200">(Gmail)</span>
               </a>
             </li>
             <li>
@@ -88,13 +91,13 @@ export async function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 hover:text-white"
               >
-                <MessageCircle className="size-4 shrink-0 text-brand-orange" aria-hidden="true" />
-                WhatsApp
+                <WhatsAppIcon className="size-4 shrink-0 text-brand-orange" />
+                {ui.whatsapp}
               </a>
             </li>
             <li className="inline-flex items-center gap-2">
               <MapPin className="size-4 shrink-0 text-brand-orange" aria-hidden="true" />
-              {company.city}, {company.country}
+              {company.city}، {company.country}
             </li>
           </ul>
         </div>

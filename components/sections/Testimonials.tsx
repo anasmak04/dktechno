@@ -1,12 +1,12 @@
 import { Quote, Star } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { testimonials, testimonialsSection } from "@/lib/site-config";
+import { testimonials, testimonialsSection, ui } from "@/lib/site-config";
 
 // TODO: les témoignages affichés ici sont des exemples (voir lib/site-config.ts) — à remplacer par de vrais avis clients.
 export function Testimonials() {
   return (
-    <section aria-labelledby="testimonials-title" className="bg-brand-gray py-20 sm:py-24">
+    <section aria-labelledby="testimonials-title" className="bg-brand-gray py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading id="testimonials-title" {...testimonialsSection} />
         <ul className="grid gap-6 md:grid-cols-3">
@@ -14,11 +14,7 @@ export function Testimonials() {
             <Reveal as="li" key={t.name} delay={i * 0.08}>
               <figure className="flex h-full flex-col rounded-2xl bg-white p-7 shadow-sm">
                 <Quote className="size-9 text-brand-blue/20" aria-hidden="true" />
-                <div
-                  className="mt-3 flex gap-0.5"
-                  role="img"
-                  aria-label={`Note : ${t.rating} sur 5`}
-                >
+                <div className="mt-3 flex gap-0.5" role="img" aria-label={ui.rating(t.rating)}>
                   {Array.from({ length: 5 }, (_, k) => (
                     <Star
                       key={k}
