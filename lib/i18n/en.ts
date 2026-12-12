@@ -85,7 +85,7 @@ export const en: Dictionary = {
   },
 
   hero: {
-    eyebrow: "Multi-service company in Morocco",
+    eyebrow: "Multi-service company in Morocco for homes, smart homes and industry",
     title: "Your technical solutions, from A to Z",
     subtitle:
       "Residential and industrial electrical, plumbing and air conditioning, home automation, security cameras, swimming pools, IT networking and solar energy: a single point of contact for homes, smart homes, companies and industrial sites.",
