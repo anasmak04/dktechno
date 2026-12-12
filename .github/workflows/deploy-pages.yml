@@ -34,11 +34,12 @@ jobs:
         uses: actions/configure-pages@v6
 
       - name: Build static site
-        run: npx next build
+        # Force https pour les liens de partage (Open Graph, sitemap).
+        run: NEXT_PUBLIC_SITE_URL="${PAGES_URL/#http:/https:}" npx next build
         env:
           STATIC_EXPORT: "true"
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
 
       - run: touch out/.nojekyll
 
