@@ -85,7 +85,7 @@ export const fr: Dictionary = {
   },
 
   hero: {
-    eyebrow: "Entreprise multiservices au Maroc pour maisons, maisons intelligentes et industrie",
+    eyebrow: "Entreprise multiservices au Maroc pour maisons, maisons intelligentes et ateliers industriels",
     title: "Vos solutions techniques, de A à Z",
     subtitle:
       "Électricité, plomberie et climatisation résidentielles et industrielles, domotique, caméras de surveillance, piscine, réseau informatique et énergie solaire : un seul interlocuteur pour les maisons, les maisons intelligentes, les entreprises et les sites industriels.",
