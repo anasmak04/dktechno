@@ -1,0 +1,189 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight, CheckCircle2, MessageCircle, Phone } from "lucide-react";
+import { Contact } from "@/components/sections/Contact";
+import { Icon } from "@/components/ui/Icon";
+import { Reveal } from "@/components/ui/Reveal";
+import { buttonStyles } from "@/components/ui/button-styles";
+import {
+  company,
+  getService,
+  services,
+  SITE_URL,
+  telHref,
+  ui,
+  whatsappHref,
+} from "@/lib/site-config";
+
+export function generateStaticParams() {
+  return services.map((s) => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/services/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const service = getService(slug);
+  if (!service) return {};
+  const title = `${service.title} au Maroc`;
+  return {
+    title,
+    description: `${service.short} Devis gratuit avec ${company.name}.`,
+    alternates: { canonical: `/services/${service.slug}` },
+    openGraph: {
+      title: `${title} | ${company.name}`,
+      description: service.short,
+      url: `/services/${service.slug}`,
+      images: [{ url: service.image, width: 1200, height: 900, alt: service.title }],
+    },
+  };
+}
+
+export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
+  const { slug } = await params;
+  const service = getService(slug);
+  if (!service) notFound();
+
+  const others = services.filter((s) => s.slug !== service.slug);
+  const waMessage = `Bonjour ${company.name}, je souhaite un devis pour : ${service.title}.`;
+
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Accueil", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/#services` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: service.title,
+        item: `${SITE_URL}/services/${service.slug}`,
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }}
+      />
+
+      <section
+        aria-labelledby="service-title"
+        className="relative isolate overflow-hidden bg-linear-to-br from-brand-deep via-brand-blue to-brand-light text-white"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-32 -right-32 -z-10 size-[26rem] rounded-full bg-brand-orange/30 blur-3xl"
+        />
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+          <Link
+            href="/#services"
+            className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-blue-100 hover:text-white"
+          >
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            Tous nos services
+          </Link>
+          <Reveal>
+            <span className="mb-6 grid size-16 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+              <Icon name={service.icon} className="size-8" />
+            </span>
+            <h1 id="service-title" className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+              {service.title}
+            </h1>
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-blue-50 sm:text-xl">
+              {service.description}
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="#contact" className={buttonStyles.accent}>
+                {ui.quote}
+                <ArrowRight className="size-5" aria-hidden="true" />
+              </Link>
+              <a href={telHref(company.phones[0].tel)} className={buttonStyles.outlineLight}>
+                <Phone className="size-5" aria-hidden="true" />
+                {company.phones[0].display}
+              </a>
+              <a
+                href={whatsappHref(waMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonStyles.whatsapp}
+              >
+                <MessageCircle className="size-5" aria-hidden="true" />
+                {ui.whatsapp}
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section aria-labelledby="included-title" className="bg-white py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <Reveal>
+            <h2 id="included-title" className="text-3xl font-bold text-brand-deep">
+              {ui.included}
+            </h2>
+            <ul className="mt-6 space-y-4">
+              {service.features.map((f) => (
+                <li key={f} className="flex items-start gap-3">
+                  <CheckCircle2
+                    className="mt-0.5 size-6 shrink-0 text-brand-blue"
+                    aria-hidden="true"
+                  />
+                  <span className="text-lg text-ink">{f}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl shadow-brand-deep/10">
+              <Image
+                src={service.image}
+                alt={`${service.title} — ${company.name}`}
+                fill
+                priority
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="others-title"
+        className="border-t border-gray-100 bg-white pb-16 sm:pb-20"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="others-title" className="mb-6 text-2xl font-bold text-brand-deep">
+            {ui.otherServices}
+          </h2>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {others.map((s) => (
+              <li key={s.slug}>
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="group flex items-center gap-3 rounded-2xl border-2 border-gray-100 p-4 transition-all hover:-translate-y-0.5 hover:border-brand-blue"
+                >
+                  <span className="grid size-11 place-items-center rounded-full bg-brand-blue/10 text-brand-blue transition-colors group-hover:bg-brand-red group-hover:text-white">
+                    <Icon name={s.icon} className="size-5" />
+                  </span>
+                  <span className="font-semibold text-brand-deep">{s.title}</span>
+                  <ArrowRight
+                    className="ml-auto size-4 text-brand-blue transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Contact defaultService={service.slug} />
+    </>
+  );
+}
