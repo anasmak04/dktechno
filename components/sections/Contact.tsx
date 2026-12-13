@@ -46,8 +46,27 @@ export function Contact({ locale, defaultService }: { locale: Locale; defaultSer
           subtitle={contactSection.subtitle}
         />
         <div className="grid gap-8 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
+          <Reveal className="space-y-8 lg:col-span-7">
             <ContactForm locale={locale} defaultService={defaultService} />
+            <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
+              <iframe
+                src={MAP_EMBED_URL}
+                title={contactSection.mapTitle}
+                className="h-72 w-full border-0 sm:h-80"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+              <a
+                href={MAP_LINK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 p-3 text-sm font-semibold text-brand-blue transition-colors hover:text-brand-red"
+              >
+                <MapPin className="size-4" aria-hidden="true" />
+                {contactSection.openInMaps}
+              </a>
+            </div>
           </Reveal>
 
           <Reveal delay={0.1} className="space-y-4 lg:col-span-5">
@@ -114,25 +133,6 @@ export function Contact({ locale, defaultService }: { locale: Locale; defaultSer
               <InfoCard icon={Clock} title={c.hours}>
                 {company.hours}
               </InfoCard>
-            </div>
-            <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
-              <iframe
-                src={MAP_EMBED_URL}
-                title={contactSection.mapTitle}
-                className="h-64 w-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-              <a
-                href={MAP_LINK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 p-3 text-sm font-semibold text-brand-blue transition-colors hover:text-brand-red"
-              >
-                <MapPin className="size-4" aria-hidden="true" />
-                {contactSection.openInMaps}
-              </a>
             </div>
           </Reveal>
         </div>
