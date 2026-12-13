@@ -146,7 +146,7 @@ export const fr: Dictionary = {
         "Raccordement d'électroménager",
         "Pose de surpresseurs et pompes",
       ],
-      image: "/images/services/plomberie.jpg",
+      image: "/images/services/plomberie-pro.jpg",
       sectors: {
         home: "Réseaux d'eau, sanitaires, chauffe-eau et réparation de fuites pour votre logement.",
         smart: "Détecteurs de fuite, vannes motorisées et chauffe-eau pilotés depuis votre smartphone.",

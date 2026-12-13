@@ -145,7 +145,7 @@ export const ar: Dictionary = {
         "ربط الأجهزة الكهرومنزلية",
         "تركيب المضخات وأجهزة رفع الضغط",
       ],
-      image: "/images/services/plomberie.jpg",
+      image: "/images/services/plomberie-pro.jpg",
       sectors: {
         home: "شبكات المياه، التجهيزات الصحية، سخانات الماء وإصلاح التسربات لمنزلكم.",
         smart: "كواشف التسرب، صمامات آلية وسخانات ماء يتم التحكم فيها من الهاتف.",
