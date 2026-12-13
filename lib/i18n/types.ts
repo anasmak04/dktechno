@@ -138,6 +138,7 @@ export type Dictionary = {
       hours: string;
     };
     mapTitle: string;
+    openInMaps: string;
   };
   footer: {
     description: string;

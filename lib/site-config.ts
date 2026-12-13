@@ -33,10 +33,10 @@ export const SITE_URL =
 export const GEO = { lat: 35.6849061, lng: -5.8412969 } as const;
 
 /** Carte Google Maps intégrée (section Contact), centrée sur l'entreprise. */
-export const MAP_EMBED_URL = `https://maps.google.com/maps?q=${GEO.lat},${GEO.lng}&z=16&output=embed`;
+export const MAP_EMBED_URL = `https://maps.google.com/maps?q=${GEO.lat},${GEO.lng}&z=17&output=embed`;
 
 /** Lien pour ouvrir l'emplacement / l'itinéraire dans Google Maps. */
-export const MAP_LINK_URL = `https://www.google.com/maps/search/?api=1&query=${GEO.lat},${GEO.lng}`;
+export const MAP_LINK_URL = `https://www.google.com/maps?q=${GEO.lat},${GEO.lng}&z=17`;
 
 /** Indicatif pays proposé par défaut dans le champ téléphone du formulaire. */
 export const DEFAULT_DIAL_CODE = "+212";

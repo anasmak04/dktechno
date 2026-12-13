@@ -124,6 +124,15 @@ export function Contact({ locale, defaultService }: { locale: Locale; defaultSer
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
               />
+              <a
+                href={MAP_LINK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 p-3 text-sm font-semibold text-brand-blue transition-colors hover:text-brand-red"
+              >
+                <MapPin className="size-4" aria-hidden="true" />
+                {contactSection.openInMaps}
+              </a>
             </div>
           </Reveal>
         </div>

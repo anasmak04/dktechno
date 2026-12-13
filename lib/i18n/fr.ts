@@ -447,6 +447,7 @@ export const fr: Dictionary = {
       hours: "Horaires",
     },
     mapTitle: "Localisation de DK Technologies sur Google Maps",
+    openInMaps: "Ouvrir dans Google Maps",
   },
 
   footer: {

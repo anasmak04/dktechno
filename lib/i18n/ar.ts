@@ -442,6 +442,7 @@ export const ar: Dictionary = {
       hours: "أوقات العمل",
     },
     mapTitle: "موقع DK Technologies على خرائط Google",
+    openInMaps: "افتح في خرائط Google",
   },
 
   footer: {
