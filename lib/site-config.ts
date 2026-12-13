@@ -29,13 +29,14 @@ export const SITE_URL =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "https://www.dktechnologies.ma");
 
-/**
- * TODO: remplacer par le lien "Intégrer une carte" de Google Maps
- * (Google Maps → Partager → Intégrer une carte → copier l'URL du src).
- */
-export const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(
-  "Maroc",
-)}&z=6&output=embed`;
+/** Coordonnées GPS de l'entreprise (35°41'05.7"N 5°50'28.7"W). */
+export const GEO = { lat: 35.6849061, lng: -5.8412969 } as const;
+
+/** Carte Google Maps intégrée (section Contact), centrée sur l'entreprise. */
+export const MAP_EMBED_URL = `https://maps.google.com/maps?q=${GEO.lat},${GEO.lng}&z=16&output=embed`;
+
+/** Lien pour ouvrir l'emplacement / l'itinéraire dans Google Maps. */
+export const MAP_LINK_URL = `https://www.google.com/maps/search/?api=1&query=${GEO.lat},${GEO.lng}`;
 
 /** Indicatif pays proposé par défaut dans le champ téléphone du formulaire. */
 export const DEFAULT_DIAL_CODE = "+212";

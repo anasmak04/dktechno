@@ -5,7 +5,7 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "./ContactForm";
-import { asset, brand, mailHref, MAP_EMBED_URL, telHref, whatsappHref } from "@/lib/site-config";
+import { asset, brand, mailHref, MAP_EMBED_URL, MAP_LINK_URL, telHref, whatsappHref } from "@/lib/site-config";
 import { getDictionary, type Locale } from "@/lib/i18n";
 
 function InfoCard({
@@ -107,13 +107,14 @@ export function Contact({ locale, defaultService }: { locale: Locale; defaultSer
             </InfoCard>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <InfoCard icon={MapPin} title={c.location}>
-                {company.location}
+                <a href={MAP_LINK_URL} target="_blank" rel="noopener noreferrer" className={link}>
+                  {company.location}
+                </a>
               </InfoCard>
               <InfoCard icon={Clock} title={c.hours}>
                 {company.hours}
               </InfoCard>
             </div>
-            {/* TODO: remplacer MAP_EMBED_URL dans lib/site-config.ts par le lien Google Maps réel */}
             <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
               <iframe
                 src={MAP_EMBED_URL}

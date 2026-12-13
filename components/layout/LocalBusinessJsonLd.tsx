@@ -1,4 +1,4 @@
-import { brand, SITE_URL, whatsappHref } from "@/lib/site-config";
+import { brand, GEO, MAP_LINK_URL, SITE_URL, whatsappHref } from "@/lib/site-config";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 
 export function LocalBusinessJsonLd({ locale }: { locale: Locale }) {
@@ -23,6 +23,8 @@ export function LocalBusinessJsonLd({ locale }: { locale: Locale }) {
       addressLocality: company.city,
       addressCountry: company.countryCode,
     },
+    geo: { "@type": "GeoCoordinates", latitude: GEO.lat, longitude: GEO.lng },
+    hasMap: MAP_LINK_URL,
     areaServed: { "@type": "Country", name: company.country },
     priceRange: "$$",
     sameAs: company.whatsapps.map((w) => whatsappHref(undefined, w.number)),
