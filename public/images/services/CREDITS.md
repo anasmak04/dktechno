@@ -9,7 +9,7 @@ Photos from Wikimedia Commons, used under the licenses listed below (attribution
 - `piscine.jpg`: [File:Backyardpool.jpg](https://commons.wikimedia.org/wiki/File:Backyardpool.jpg), Vic Brincat from Keswick, Ontario, Canada, CC BY 2.0
 - `reseau-informatique.jpg`: [File:19-inch rackmount Ethernet switches and patch panels.jpg](https://commons.wikimedia.org/wiki/File:19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg), Dsimic, CC BY-SA 4.0
 - `energie-solaire.jpg`: [File:Rooftop solar photovoltaic installation.jpg](https://commons.wikimedia.org/wiki/File:Rooftop_solar_photovoltaic_installation.jpg), Marta Victoria, CC BY-SA 4.0
-- `domotique.jpg`: [File:Woman adjusts smart home thermostat while holding smartphone in home setting.jpg](https://commons.wikimedia.org/wiki/File:Woman_adjusts_smart_home_thermostat_while_holding_smartphone_in_home_setting.jpg), Shixart1985, CC BY 2.0
+- `domotique.jpg`: [Nest smart thermostat demo](https://www.flickr.com/photos/194279519@N04/51635370423), Heatable (https://heatable.co.uk/), CC BY 2.0 (recadré en 4:3)
 
 ## Realisations
 
