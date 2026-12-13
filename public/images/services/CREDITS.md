@@ -3,7 +3,7 @@
 Photos from Wikimedia Commons, used under the licenses listed below (attribution required).
 
 - `electricite.jpg`: [File:Модульные блоки защиты российских брендов.jpg](https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8_%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%8B_%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D1%85_%D0%B1%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%B2.jpg), Retired electrician, CC0
-- `plomberie-pro.jpg`: [File:Propane torch soldering copper pipe.jpg](https://commons.wikimedia.org/wiki/File:Propane_torch_soldering_copper_pipe.jpg), neffk, CC BY 2.0 (recadré en 4:3)
+- `plomberie-dk.jpg`: photo fournie par DK Technologies (recadrée en 4:3)
 - `cameras-surveillance.jpg`: [File:Ares Poe-調色.jpg](https://commons.wikimedia.org/wiki/File:Ares_Poe-%E8%AA%BF%E8%89%B2.jpg), Jenniferamaryllo, CC BY-SA 4.0
 - `climatisation.jpg`: [File:Carrier Outdoor Split Air Conditioner Heat Pump System (55005181522).jpg](https://commons.wikimedia.org/wiki/File:Carrier_Outdoor_Split_Air_Conditioner_Heat_Pump_System_(55005181522).jpg), Tony Webster, CC BY 4.0
 - `piscine.jpg`: [File:Backyardpool.jpg](https://commons.wikimedia.org/wiki/File:Backyardpool.jpg), Vic Brincat from Keswick, Ontario, Canada, CC BY 2.0

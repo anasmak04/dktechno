@@ -146,7 +146,7 @@ export const en: Dictionary = {
         "Appliance connection",
         "Pump and booster installation",
       ],
-      image: "/images/services/plomberie-pro.jpg",
+      image: "/images/services/plomberie-dk.jpg",
       sectors: {
         home: "Water networks, bathrooms, water heaters and leak repairs for your home.",
         smart: "Leak detectors, motorised valves and water heaters controlled from your smartphone.",
