@@ -21,13 +21,13 @@ export const WHATSAPP_NUMBER = WHATSAPP_NUMBERS[0].number;
 /**
  * URL publique du site (SEO, sitemap, Open Graph).
  * Ordre : variable NEXT_PUBLIC_SITE_URL → URL Vercel automatique → domaine par défaut.
- * TODO: quand le domaine définitif est prêt, définir NEXT_PUBLIC_SITE_URL.
+ * Domaine de production : dktechnologiesmaroc.com (VPS Hostinger).
  */
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://www.dktechnologies.ma");
+    : "https://dktechnologiesmaroc.com");
 
 /** Coordonnées GPS de l'entreprise (35°41'05.7"N 5°50'28.7"W). */
 export const GEO = { lat: 35.6849061, lng: -5.8412969 } as const;
