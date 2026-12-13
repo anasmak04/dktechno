@@ -280,7 +280,7 @@ export const ar: Dictionary = {
         "التحكم عن بعد عبر الهاتف والأوامر الصوتية",
         "البرمجة وتتبع استهلاك الطاقة",
       ],
-      image: "/images/services/domotique.jpg",
+      image: "/images/services/domotique-homme.jpg",
       sectors: {
         home: "أتمتة الستائر والبوابات والإنارة والإنذار لراحة يومية أكبر.",
         smart: "منزل ذكي متكامل: سيناريوهات، أوامر صوتية وتحكم عن بُعد في كل التجهيزات.",

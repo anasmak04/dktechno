@@ -283,7 +283,7 @@ export const en: Dictionary = {
         "Remote control from your smartphone and voice commands",
         "Scheduling and energy consumption monitoring",
       ],
-      image: "/images/services/domotique.jpg",
+      image: "/images/services/domotique-homme.jpg",
       sectors: {
         home: "Automated shutters, gates, lighting and alarms for everyday comfort.",
         smart: "A complete smart home: scenes, voice control and remote control of all your devices.",

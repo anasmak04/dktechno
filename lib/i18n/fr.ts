@@ -284,7 +284,7 @@ export const fr: Dictionary = {
         "Contrôle à distance sur smartphone et commande vocale",
         "Programmation et suivi de la consommation d'énergie",
       ],
-      image: "/images/services/domotique.jpg",
+      image: "/images/services/domotique-homme.jpg",
       sectors: {
         home: "Volets, portails, éclairage et alarme automatisés pour plus de confort au quotidien.",
         smart: "Maison intelligente complète : scénarios, commande vocale et contrôle à distance de tous vos équipements.",
