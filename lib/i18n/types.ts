@@ -90,6 +90,8 @@ export type Dictionary = {
     title: string;
     subtitle: string;
     badges: { icon: IconName; label: string }[];
+    /** Message d'accueil affiché dans la carte du hero. */
+    welcome: { title: string; question: string; text: string; values: string[] };
   };
   servicesSection: { eyebrow: string; title: string; subtitle: string };
   services: Service[];

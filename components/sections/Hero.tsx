@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, Mail, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import { LogoMark } from "@/components/ui/Logo";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { buttonStyles } from "@/components/ui/button-styles";
-import { brand as company, mailHref, telHref, whatsappHref } from "@/lib/site-config";
+import { whatsappHref } from "@/lib/site-config";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 
 export function Hero({ locale }: { locale: Locale }) {
@@ -72,43 +72,21 @@ export function Hero({ locale }: { locale: Locale }) {
 
         <Reveal delay={0.2} className="lg:col-span-5">
           <div className="rounded-3xl bg-white p-5 text-ink shadow-2xl shadow-brand-deep/40 sm:p-8">
-            <p className="text-lg font-bold text-brand-deep">{ui.callUs}</p>
-            <div className="mt-4 space-y-3">
-              {company.phones.map((p) => (
-                <a
-                  key={p.tel}
-                  href={telHref(p.tel)}
-                  className="group flex items-center gap-3 rounded-2xl border border-gray-100 bg-brand-gray p-3 transition-colors hover:border-brand-blue sm:gap-4 sm:p-4"
-                >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-blue text-white transition-colors group-hover:bg-brand-red sm:size-11">
-                    <Phone className="size-5" aria-hidden="true" />
-                  </span>
-                  <span
-                    dir="ltr"
-                    className="text-lg font-bold tracking-wide text-brand-deep sm:text-xl"
-                  >
-                    {p.display}
-                  </span>
-                </a>
+            <p className="text-xl leading-snug font-extrabold text-brand-deep sm:text-2xl">
+              {hero.welcome.title}
+            </p>
+            <p className="mt-3 text-base font-bold text-brand-blue sm:text-lg">
+              {hero.welcome.question}
+            </p>
+            <p className="mt-3 leading-relaxed text-muted">{hero.welcome.text}</p>
+            <p className="mt-4 inline-flex flex-wrap items-center gap-x-2 rounded-full bg-brand-gray px-4 py-1.5 text-sm font-semibold text-brand-blue ring-1 ring-gray-100">
+              {hero.welcome.values.map((v, i) => (
+                <span key={v} className="inline-flex items-center gap-2">
+                  {i > 0 && <span className="size-1.5 rounded-full bg-brand-orange" aria-hidden="true" />}
+                  {v}
+                </span>
               ))}
-              <a
-                href={mailHref}
-                className="group flex items-center gap-3 rounded-2xl border border-gray-100 bg-brand-gray p-3 transition-colors hover:border-brand-blue sm:gap-4 sm:p-4"
-              >
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-red text-white transition-colors group-hover:bg-brand-blue sm:size-11">
-                  <Mail className="size-5" aria-hidden="true" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-xs font-semibold text-muted">{ui.gmail}</span>
-                  <span
-                    dir="ltr"
-                    className="block truncate text-sm font-bold text-brand-deep sm:text-base"
-                  >
-                    {company.email}
-                  </span>
-                </span>
-              </a>
-            </div>
+            </p>
             <ul className="mt-5 grid grid-cols-2 gap-1.5 text-sm sm:mt-6 sm:gap-2">
               {services.map((s) => (
                 <li key={s.slug}>

@@ -95,6 +95,12 @@ export const en: Dictionary = {
       { icon: "ShieldCheck", label: "Guaranteed work" },
       { icon: "Factory", label: "Residential & industrial" },
     ],
+    welcome: {
+      title: "Welcome to the world of quality and professionalism!",
+      question: "Looking for reliable, high-quality services at fair prices?",
+      text: "We deliver professional solutions, with a commitment to quality, precision and meeting deadlines.",
+      values: ["Quality", "Trust", "Professionalism"],
+    },
   },
 
   servicesSection: {
